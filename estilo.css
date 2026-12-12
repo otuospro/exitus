@@ -400,3 +400,26 @@ h3 { font-weight: 600; }
 @media (max-width: 860px) {
   .arte--direita, .arte--esquerda { opacity: .3; }
 }
+
+/* ══ Retrato da Marta em "Nossa história" ═══════════════════════════════ */
+#historia .arte--retrato {
+  mix-blend-mode: normal; opacity: 1;
+  width: 48vw; object-position: 50% 18%;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+          mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+}
+@media (min-width: 861px) {
+  #historia::after { background: linear-gradient(to right, rgb(21 17 12 / .6) 0, transparent 50%); }
+}
+@media (max-width: 860px) {
+  #historia { padding-top: 0; }
+  #historia .arte--retrato {
+    position: relative; inset: auto; z-index: 0;
+    width: calc(100% + 2 * var(--gutter)); height: 440px; max-width: none;
+    margin: 0 calc(-1 * var(--gutter)) -40px; opacity: 1; transform: none !important;
+    object-position: 50% 15%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 70%, transparent 100%);
+  }
+  #historia .painel { position: relative; z-index: 1; }
+}

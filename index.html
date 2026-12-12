@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 
@@ -110,16 +110,80 @@
       </article>
     </div>
     <div class="painel painel--cores revelar">
-      <p class="cores-titulo">O acervo é organizado por cor. Toque na sua e veja os modelos pelo WhatsApp.</p>
-      <div class="cores">
-        <a data-cor="verde" style="--c:#2f5a45" target="_blank" rel="noopener">Verde</a>
-        <a data-cor="azul" style="--c:#2b4f86" target="_blank" rel="noopener">Azul</a>
-        <a data-cor="vermelho" style="--c:#8e1f27" target="_blank" rel="noopener">Vermelho</a>
-        <a data-cor="preto" style="--c:#0c0b0a" target="_blank" rel="noopener">Preto</a>
-        <a data-cor="roxo" style="--c:#5b3a76" target="_blank" rel="noopener">Roxo</a>
-        <a data-cor="rosa" style="--c:#d79aa6" target="_blank" rel="noopener">Rosa</a>
-        <a data-cor="terra cota" style="--c:#b5603f" target="_blank" rel="noopener">Terra cota</a>
-        <a data-cor="amarelo ou laranja" style="--c:#dca33b" target="_blank" rel="noopener">Amarelo e laranja</a>
+      <p class="cores-titulo">O acervo é organizado por cor. Escolha a sua.</p>
+      <div class="cores" role="tablist" aria-label="Cores do acervo">
+        <button type="button" role="tab" id="aba-verde" aria-controls="cor-verde" aria-selected="true" style="--c:#2f5a45">Verde</button>
+        <button type="button" role="tab" id="aba-azul" aria-controls="cor-azul" aria-selected="false" style="--c:#2b4f86">Azul</button>
+        <button type="button" role="tab" id="aba-vermelho" aria-controls="cor-vermelho" aria-selected="false" style="--c:#8e1f27">Vermelho</button>
+        <button type="button" role="tab" id="aba-preto" aria-controls="cor-preto" aria-selected="false" style="--c:#0c0b0a">Preto</button>
+        <button type="button" role="tab" id="aba-roxo" aria-controls="cor-roxo" aria-selected="false" style="--c:#5b3a76">Roxo</button>
+        <button type="button" role="tab" id="aba-rosa" aria-controls="cor-rosa" aria-selected="false" style="--c:#d79aa6">Rosa</button>
+        <button type="button" role="tab" id="aba-terra-cota" aria-controls="cor-terra-cota" aria-selected="false" style="--c:#b5603f">Terra cota</button>
+        <button type="button" role="tab" id="aba-amarelo" aria-controls="cor-amarelo" aria-selected="false" style="--c:#dca33b">Amarelo e laranja</button>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-verde" aria-labelledby="aba-verde">
+        <div class="vitrine-fotos">
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor verde e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/verde-1.webp" alt="Vestido da cor verde do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor verde e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/verde-2.webp" alt="Vestido da cor verde do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor verde e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/verde-3.webp" alt="Vestido da cor verde do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor verde e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/verde-4.webp" alt="Vestido da cor verde do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+        </div>
+        <a class="link-ouro" data-cor="verde" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-azul" aria-labelledby="aba-azul" hidden>
+        <div class="vitrine-fotos">
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor azul e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/azul-1.webp" alt="Vestido da cor azul do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor azul e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/azul-2.webp" alt="Vestido da cor azul do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor azul e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/azul-3.webp" alt="Vestido da cor azul do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor azul e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/azul-4.webp" alt="Vestido da cor azul do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+        </div>
+        <a class="link-ouro" data-cor="azul" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-vermelho" aria-labelledby="aba-vermelho" hidden>
+        <div class="vitrine-fotos">
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor vermelho e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/vermelho-1.webp" alt="Vestido da cor vermelho do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor vermelho e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/vermelho-2.webp" alt="Vestido da cor vermelho do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor vermelho e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/vermelho-3.webp" alt="Vestido da cor vermelho do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor vermelho e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/vermelho-4.webp" alt="Vestido da cor vermelho do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+        </div>
+        <a class="link-ouro" data-cor="vermelho" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-preto" aria-labelledby="aba-preto" hidden>
+        <div class="vitrine-fotos">
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor preto e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/preto-1.webp" alt="Vestido da cor preto do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor preto e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/preto-2.webp" alt="Vestido da cor preto do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor preto e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/preto-3.webp" alt="Vestido da cor preto do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+        </div>
+        <a class="link-ouro" data-cor="preto" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-roxo" aria-labelledby="aba-roxo" hidden>
+        <div class="vitrine-fotos">
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor roxo e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/roxo-1.webp" alt="Vestido da cor roxo do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+        </div>
+        <a class="link-ouro" data-cor="roxo" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-rosa" aria-labelledby="aba-rosa" hidden>
+        <div class="vitrine-fotos">
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor rosa e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/rosa-1.webp" alt="Vestido da cor rosa do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor rosa e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/rosa-2.webp" alt="Vestido da cor rosa do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor rosa e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/rosa-3.webp" alt="Vestido da cor rosa do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+        </div>
+        <a class="link-ouro" data-cor="rosa" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-terra-cota" aria-labelledby="aba-terra-cota" hidden>
+        <div class="vitrine-fotos">
+          <p class="vitrine-vazia">As fotos desta cor chegam em breve. Peça os modelos pelo WhatsApp.</p>
+        </div>
+        <a class="link-ouro" data-cor="terra cota" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
+      </div>
+      <div class="vitrine" role="tabpanel" id="cor-amarelo" aria-labelledby="aba-amarelo" hidden>
+        <div class="vitrine-fotos">
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor amarelo e laranja e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/amarelo-1.webp" alt="Vestido da cor amarelo e laranja do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor amarelo e laranja e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/amarelo-2.webp" alt="Vestido da cor amarelo e laranja do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor amarelo e laranja e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/amarelo-3.webp" alt="Vestido da cor amarelo e laranja do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+          <a class="vitrine-foto" data-whats="Olá! Vi no site da Exitus um vestido da cor amarelo e laranja e quero saber se está disponível." target="_blank" rel="noopener"><img src="assets/img/acervo/amarelo-4.webp" alt="Vestido da cor amarelo e laranja do acervo da Exitus" loading="lazy" width="640" height="800"></a>
+        </div>
+        <a class="link-ouro" data-cor="amarelo e laranja" target="_blank" rel="noopener">Ver mais modelos desta cor pelo WhatsApp</a>
       </div>
     </div>
   </section>
@@ -241,7 +305,7 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
 </a>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

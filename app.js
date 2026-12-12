@@ -137,6 +137,26 @@
     a.href = `https://wa.me/${num}?text=${encodeURIComponent(a.dataset.whats || S.whatsapp.mensagem || "")}`;
   });
 
+  /* ── Vitrine por cor: as abas trocam as fotos ─────────────────────────── */
+  const abas = [...document.querySelectorAll('.cores [role="tab"]')];
+  const abrirAba = (aba, foco) => {
+    abas.forEach((a) => {
+      const ativa = a === aba;
+      a.setAttribute("aria-selected", ativa);
+      a.tabIndex = ativa ? 0 : -1;
+      document.getElementById(a.getAttribute("aria-controls")).hidden = !ativa;
+    });
+    if (foco) aba.focus();
+  };
+  abas.forEach((a, i) => {
+    a.tabIndex = a.getAttribute("aria-selected") === "true" ? 0 : -1;
+    a.addEventListener("click", () => abrirAba(a));
+    a.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); abrirAba(abas[(i + d + abas.length) % abas.length], true); }
+    });
+  });
+
   /* ── WhatsApp ─────────────────────────────────────────────────────────── */
   if (whats && S.whatsapp) {
     const num = String(S.whatsapp.numero || "").replace(/\D/g, "");

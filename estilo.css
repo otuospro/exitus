@@ -458,3 +458,26 @@ h3 { font-weight: 600; }
   .vitrine-foto { flex: 0 0 68%; scroll-snap-align: start; }
   .vitrine-foto::after { opacity: 1; }
 }
+
+/* ══ Foto da noiva em "Como funciona" ═══════════════════════════════════ */
+#como-funciona .arte--retrato {
+  mix-blend-mode: normal; opacity: 1;
+  width: 48vw; object-position: 50% 15%;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%), linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+          mask-image: linear-gradient(to right, #000 55%, transparent 100%), linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+}
+@media (min-width: 861px) {
+  #como-funciona::after { background: linear-gradient(to left, rgb(21 17 12 / .6) 0, transparent 50%); }
+}
+@media (max-width: 860px) {
+  #como-funciona { padding-top: 0; }
+  #como-funciona .arte--retrato {
+    position: relative; inset: auto; z-index: 0;
+    width: calc(100% + 2 * var(--gutter)); height: 440px; max-width: none;
+    margin: 0 calc(-1 * var(--gutter)) -40px; opacity: 1; transform: none !important;
+    object-position: 50% 0%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 70%, transparent 100%);
+  }
+  #como-funciona .painel { position: relative; z-index: 1; }
+}

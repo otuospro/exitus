@@ -316,7 +316,7 @@ h3 { font-weight: 600; }
   .numeros { gap: 14px; }
   .horarios dd { text-align: left; }
 }
-@media (max-width: 420px) { .marca-nome small { display: none; } }
+@media (max-width: 420px) { .marca-nome small { font-size: 8px; letter-spacing: .2em; } }
 
 /* Animações reduzidas no sistema: o vídeo continua seguindo a rolagem do visitante */
 @media (prefers-reduced-motion: reduce) {
@@ -510,4 +510,10 @@ h3 { font-weight: 600; }
 @media (max-width: 860px) {
   .topo-onda { height: 100px; }
   .menu a.menu-cta { font-size: 19px; padding: 6px 2px 12px; }
+}
+
+/* Celular: a última frase da abertura fica inteira na tela */
+@media (max-width: 860px) {
+  .momento--centro { left: var(--gutter); right: var(--gutter); width: auto; transform: translateY(24px); }
+  .momento--centro.ativo { transform: none; }
 }

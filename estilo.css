@@ -774,3 +774,10 @@ h3 { font-weight: 600; }
   .rodape-col:last-child { grid-column: 1 / -1; }
   .rodape-base { flex-direction: column; }
 }
+
+/* Tour 360° do Google no lugar da foto */
+.espaco-tour iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--fundo-2); }
+.espaco-tour figcaption { left: 18px; right: auto; bottom: auto; top: 18px; padding: 12px 16px; pointer-events: none; }
+.espaco-tour strong { font-size: 18px; }
+.espaco-tour span { font-size: 13px; }
+@media (max-width: 900px) { .espaco-tour { aspect-ratio: 4 / 5; } }

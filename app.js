@@ -182,6 +182,7 @@
   document.querySelectorAll("[data-whats]").forEach((a) => {
     const num = String((S.whatsapp && S.whatsapp.numero) || "").replace(/\D/g, "");
     a.href = `https://wa.me/${num}?text=${encodeURIComponent(a.dataset.whats || S.whatsapp.mensagem || "")}`;
+    a.target = "_blank"; a.rel = "noopener";
   });
 
   /* ── Vitrine por cor: as abas trocam as fotos ─────────────────────────── */

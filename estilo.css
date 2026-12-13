@@ -662,3 +662,115 @@ h3 { font-weight: 600; }
   .marquee-trilho { animation-duration: 45s; }
   .marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 }
+
+/* ══ Fim do site no estilo "Nosso espaço → chamada → dúvidas → rodapé" ══ */
+.contato-grade--uma { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.sobre-titulo { display: block; font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--acento); margin-bottom: 16px; }
+.espaco h2 em, .chamada h2 em, .faq h2 em { font-style: italic; color: #e9d29a; }
+
+/* Nosso espaço */
+.espaco { padding: 14vh var(--gutter) 12vh; display: grid; justify-items: center; gap: 56px; }
+.espaco-cabeca, .faq-cabeca { max-width: 720px; text-align: center; }
+.espaco-cabeca h2, .faq-cabeca h2 { font-size: clamp(38px, 5vw, 72px); font-weight: 400; color: #fff8ea; }
+.espaco-cabeca p, .faq-cabeca p { font-size: 18px; color: #d9cdb6; }
+.espaco-grade { width: 100%; max-width: 1160px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: stretch; }
+.espaco-foto { position: relative; margin: 0; border-radius: 22px; overflow: hidden; min-height: 520px; box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
+.espaco-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 1.4s var(--ease); }
+.espaco-foto:hover img { transform: scale(1.04); }
+.espaco-foto figcaption {
+  position: absolute; left: 22px; right: 22px; bottom: 22px; display: grid; gap: 4px;
+  padding: 18px 20px; border-radius: 14px; background: rgb(18 14 9 / .62);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgb(255 248 234 / .1);
+}
+.espaco-foto strong { font-family: var(--fonte-titulo); font-weight: 500; font-size: 22px; color: #fff8ea; }
+.espaco-foto span { font-size: 15px; color: #d9cdb6; }
+.espaco-lado { display: grid; grid-template-rows: minmax(260px, 1fr) auto; gap: 24px; }
+.espaco-mapa { border-radius: 22px; overflow: hidden; background: var(--fundo-2); border: 1px solid rgb(194 165 90 / .2); }
+.espaco-mapa iframe { width: 100%; height: 100%; min-height: 260px; border: 0; display: block; filter: grayscale(.85) sepia(.18) contrast(.95); }
+.espaco-cartao {
+  display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 26px 28px; border-radius: 22px;
+  background: linear-gradient(160deg, rgb(255 248 234 / .05), rgb(255 248 234 / .015)); border: 1px solid rgb(194 165 90 / .22);
+}
+.espaco-pino { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--acento); background: rgb(194 165 90 / .12); }
+.espaco-pino svg { width: 22px; height: 22px; }
+.espaco-cartao h3 { font-size: 24px; font-weight: 500; color: #fff8ea; margin: 6px 0 10px; }
+.espaco-cartao p { color: #e6dac3; margin: 0; line-height: 1.6; }
+.espaco-cartao .horarios { margin: 16px 0; padding: 12px 0; }
+.espaco-cartao .horarios dt { color: #cbbfa8; }
+.espaco-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #fff8ea; text-decoration: none; }
+.espaco-link svg { width: 16px; height: 16px; }
+.espaco-link:hover { color: var(--acento); }
+.botao--claro { background: #fff8ea; color: #15110c; }
+.botao--claro svg { width: 18px; height: 18px; }
+
+/* Chamada final */
+.chamada { position: relative; isolation: isolate; overflow: hidden; min-height: 92vh; display: grid; align-items: end; padding: 16vh var(--gutter) 14vh; }
+.chamada-fundo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.chamada::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--fundo) 0%, rgb(21 17 12 / .25) 28%, rgb(21 17 12 / .35) 55%, rgb(21 17 12 / .92) 88%, var(--fundo) 100%),
+    linear-gradient(90deg, rgb(21 17 12 / .75), transparent 65%);
+}
+.chamada-conteudo { width: 100%; max-width: 1160px; margin: 0 auto; }
+.chamada h2 { max-width: 15ch; font-size: clamp(40px, 6vw, 88px); font-weight: 400; line-height: 1.02; color: #fff8ea; text-shadow: 0 4px 40px rgb(0 0 0 / .6); margin-bottom: 34px; }
+
+/* Perguntas frequentes */
+.faq { padding: 14vh var(--gutter); display: grid; justify-items: center; gap: 48px;
+  background: radial-gradient(ellipse 60% 50% at 50% 55%, rgb(194 165 90 / .08), transparent 70%); }
+.faq-lista { width: 100%; max-width: 820px; padding: 10px 34px 26px; border-radius: 24px; border: 1px solid rgb(194 165 90 / .2);
+  background: rgb(255 248 234 / .025); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.faq details { border-bottom: 1px solid rgb(255 248 234 / .08); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 24px 0; font-size: 18px; font-weight: 500; color: #efe5d1; transition: color .3s;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .35s var(--ease); opacity: .7; }
+.faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.faq summary:hover, .faq details[open] summary { color: var(--acento); }
+.faq details p { margin: -6px 0 24px; max-width: 64ch; color: #d9cdb6; line-height: 1.65; }
+.faq-mais { margin: 26px 0 0; text-align: center; color: #d9cdb6; }
+
+/* Rodapé */
+.rodape { padding: 0; border-top: 1px solid rgb(255 248 234 / .07); overflow: hidden; }
+.rodape-grade { max-width: 1240px; margin: 0 auto; padding: 72px var(--gutter) 30px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; }
+.rodape-sobre p { margin: 18px 0 22px; max-width: 36ch; color: #b9ad96; line-height: 1.6; }
+.rodape-redes { display: flex; gap: 12px; }
+.rodape-redes a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #d9cdb6; border: 1px solid rgb(255 248 234 / .14); transition: color .3s, border-color .3s; cursor: pointer; }
+.rodape-redes a:hover { color: var(--acento); border-color: var(--acento); }
+.rodape-redes svg { width: 18px; height: 18px; }
+.rodape-col { display: grid; align-content: start; gap: 14px; }
+.rodape-col .sobre-titulo { color: #8f8470; margin-bottom: 6px; }
+.rodape-col a { color: #e6dac3; text-decoration: none; font-size: 15px; cursor: pointer; transition: color .3s; }
+.rodape-col a:hover { color: var(--acento); }
+.rodape-gigante {
+  max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); user-select: none;
+  font-family: var(--fonte-titulo); font-weight: 500; line-height: .82; letter-spacing: -.02em;
+  font-size: clamp(110px, 21vw, 300px);
+  background: linear-gradient(to bottom, #c2a55a 0%, rgb(194 165 90 / .55) 45%, rgb(194 165 90 / 0) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.rodape-base { border-top: 1px solid rgb(255 248 234 / .07); }
+.rodape-base { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; max-width: none; padding: 22px max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter))); font-size: 14px; color: #8f8470; }
+.rodape-base a { color: #b9ad96; text-decoration: none; }
+.rodape-base a:hover { color: var(--acento); }
+
+@media (max-width: 900px) {
+  .espaco-grade { grid-template-columns: 1fr; gap: 24px; }
+  .espaco-foto { min-height: 0; aspect-ratio: 4 / 5; }
+  .espaco-lado { grid-template-rows: 300px auto; }
+  .rodape-grade { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+  .rodape-sobre { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .espaco, .faq { padding-block: 11vh; gap: 36px; }
+  .espaco-cartao { grid-template-columns: 1fr; padding: 24px 22px; gap: 10px; }
+  .chamada { min-height: 80vh; padding-bottom: 10vh; }
+  .chamada::before { background: linear-gradient(to bottom, var(--fundo) 0%, rgb(21 17 12 / .2) 25%, rgb(21 17 12 / .5) 55%, rgb(21 17 12 / .95) 85%, var(--fundo) 100%); }
+  .faq-lista { padding: 4px 20px 22px; }
+  .faq summary { font-size: 16.5px; padding: 20px 0; }
+  .rodape-grade { padding-top: 56px; }
+  .rodape-col:last-child { grid-column: 1 / -1; }
+  .rodape-base { flex-direction: column; }
+}

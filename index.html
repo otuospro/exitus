@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
-  <link rel="stylesheet" href="estilo.css?v=15">
+  <link rel="stylesheet" href="estilo.css?v=16">
 </head>
 <body>
 
@@ -266,8 +266,15 @@
       <div><strong data-contar="95">95</strong><span>avaliações 5 estrelas no Google</span></div>
       <div><strong data-contar="36" data-sufixo=" mil">36 mil</strong><span>pessoas acompanham o acervo no Instagram</span></div>
     </div>
-    <div class="depoimentos">
-        <article class="depoimento revelar">
+    <div class="avaliacoes" aria-labelledby="aval-titulo">
+      <video class="aval-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+             poster="assets/img/flores-poster.webp" data-src="assets/video/flores.mp4" data-src-cel="assets/video/flores-cel.mp4"></video>
+      <div class="aval-conteudo">
+        <span class="aval-rotulo">Avaliações no Google</span>
+        <h3 id="aval-titulo" class="aval-titulo">Histórias de <em>quem vestiu</em></h3>
+        <div class="marquee">
+          <div class="marquee-trilho">
+        <article class="depoimento">
           <header>
             <span class="dep-avatar" aria-hidden="true">D</span>
             <span class="dep-quem"><strong>Débora G.</strong><small>Cliente</small></span>
@@ -276,7 +283,7 @@
           <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
           <blockquote>“A experiência é única. Madalena é uma pessoa diferenciada; consegue compreender o que a gente quer e te proporciona uma experiência incrível. O ambiente é lindíssimo. Variedade enorme de vestidos e tem para todos os gostos.”</blockquote>
         </article>
-        <article class="depoimento revelar">
+        <article class="depoimento">
           <header>
             <span class="dep-avatar" aria-hidden="true">S</span>
             <span class="dep-quem"><strong>Samara V.</strong><small>Madrinha</small></span>
@@ -285,7 +292,7 @@
           <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
           <blockquote>“Eles são a minha escolha há muitos anos e nunca me arrependo. Fui madrinha e o vestido estava simplesmente impecável! Super recomendo: confiança e qualidade em cada detalhe.”</blockquote>
         </article>
-        <article class="depoimento revelar">
+        <article class="depoimento">
           <header>
             <span class="dep-avatar" aria-hidden="true">L</span>
             <span class="dep-quem"><strong>Lili Assessoria</strong><small>Assessoria de casamentos</small></span>
@@ -294,7 +301,7 @@
           <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
           <blockquote>“Sempre indico para minhas clientes! (…) Os vestidos são sempre os mais maravilhosos. Uso e indico! Fora a sala de noivas que é um encanto!”</blockquote>
         </article>
-        <article class="depoimento revelar">
+        <article class="depoimento">
           <header>
             <span class="dep-avatar" aria-hidden="true">A</span>
             <span class="dep-quem"><strong>Adriane C.</strong><small>Cliente</small></span>
@@ -303,7 +310,7 @@
           <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
           <blockquote>“Atendimento acolhedor e atencioso, vestidos de ótima qualidade, caimento impecável, profissionais de primeira linha, ambiente aconchegante e de fácil localização e estacionamento.”</blockquote>
         </article>
-        <article class="depoimento revelar">
+        <article class="depoimento">
           <header>
             <span class="dep-avatar" aria-hidden="true">E</span>
             <span class="dep-quem"><strong>Edlamar M.</strong><small>Cliente há mais de 20 anos</small></span>
@@ -312,7 +319,7 @@
           <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
           <blockquote>“Atendimento vip, amo o serviço prestado neste lugar e não trocaria por outro de jeito nenhum. Nota 1000.”</blockquote>
         </article>
-        <article class="depoimento revelar">
+        <article class="depoimento">
           <header>
             <span class="dep-avatar" aria-hidden="true">J</span>
             <span class="dep-quem"><strong>Jaqueline L.</strong><small>Cliente</small></span>
@@ -321,6 +328,9 @@
           <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
           <blockquote>“Muitas opções que fica até na dúvida de qual escolher. Cada um mais lindo que o outro, e o atendimento das meninas e da Dona nota 10.”</blockquote>
         </article>
+    </div>
+        </div>
+      </div>
     </div>
     <div class="cartoes cartoes--dois">
       <article class="painel cartao revelar">
@@ -406,6 +416,6 @@
 </a>
 
 <script src="config.js?v=7"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

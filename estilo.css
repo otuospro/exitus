@@ -590,3 +590,74 @@ h3 { font-weight: 600; }
 .depoimento blockquote { margin: 0; color: #efe5d1; font-size: 16px; line-height: 1.6; }
 .dep-todas { margin-top: 6px; }
 .numeros strong { font-variant-numeric: tabular-nums; }
+
+/* ══ 05 · Faixa de avaliações com vídeo de flores e carrossel contínuo ═══ */
+.avaliacoes {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: 100vw; margin: 40px calc(50% - 50vw) 10px;
+  min-height: clamp(640px, 56.25vw, 860px);
+  display: grid; align-items: center;
+}
+.aval-video {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; pointer-events: none; background: #15110c;
+}
+/* escurece o centro e funde as bordas com o fundo da página */
+.avaliacoes::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 42% at 50% 52%, rgb(15 11 7 / .78), rgb(15 11 7 / .25) 70%, transparent),
+    linear-gradient(to bottom, #15110c, rgb(21 17 12 / 0) 14%, rgb(21 17 12 / 0) 86%, #15110c);
+}
+.aval-conteudo { padding: 0 0 6px; display: grid; justify-items: center; text-align: center; }
+.aval-rotulo {
+  font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--acento);
+  text-shadow: 0 2px 14px rgb(0 0 0 / .8);
+}
+.aval-titulo {
+  margin: 14px var(--gutter) 34px; font-size: clamp(34px, 4.6vw, 62px); font-weight: 400; color: #fff8ea;
+  text-shadow: 0 4px 30px rgb(0 0 0 / .85);
+}
+.aval-titulo em { font-style: italic; color: #e9d29a; }
+
+.marquee {
+  width: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-trilho { display: flex; width: max-content; animation: aval-rolar 60s linear infinite; }
+.marquee:hover .marquee-trilho, .marquee:focus-within .marquee-trilho, .marquee.parado .marquee-trilho { animation-play-state: paused; }
+@keyframes aval-rolar { to { transform: translateX(-50%); } }
+
+.marquee .depoimento {
+  flex: none; width: 400px; margin: 0 14px; text-align: left; gap: 16px;
+  padding: 26px 26px 24px; border-radius: 14px;
+  background: rgb(18 14 9 / .62);
+  -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
+  border: 1px solid rgb(194 165 90 / .22);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .45);
+}
+.marquee .depoimento:hover { transform: translateY(-4px); border-color: rgb(194 165 90 / .55); }
+.marquee .depoimento header { order: 3; margin-top: auto; padding-top: 6px; }
+.marquee .dep-estrelas { order: 1; }
+.marquee .depoimento blockquote {
+  order: 2; font-size: 15.5px; line-height: 1.6;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* fica em movimento mesmo com "reduzir animações": é lento e para ao tocar/passar o mouse */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-trilho { animation: aval-rolar 80s linear infinite !important; }
+}
+@media (max-width: 760px) {
+  .avaliacoes { min-height: 720px; margin-top: 24px; }
+  .avaliacoes::before {
+    background:
+      radial-gradient(ellipse 95% 40% at 50% 54%, rgb(15 11 7 / .8), rgb(15 11 7 / .3) 75%, transparent),
+      linear-gradient(to bottom, #15110c, rgb(21 17 12 / 0) 10%, rgb(21 17 12 / 0) 90%, #15110c);
+  }
+  .marquee .depoimento { width: 290px; margin: 0 9px; padding: 22px 20px 20px; }
+  .marquee .depoimento blockquote { font-size: 15px; -webkit-line-clamp: 5; }
+  .marquee-trilho { animation-duration: 45s; }
+  .marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+}

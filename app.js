@@ -126,6 +126,28 @@
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /* ── Avaliações: carrossel contínuo + vídeo de flores só quando perto ── */
+  const trilho = document.querySelector(".marquee-trilho");
+  if (trilho) {
+    [...trilho.children].forEach((c) => {
+      const copia = c.cloneNode(true);
+      copia.setAttribute("aria-hidden", "true");
+      trilho.appendChild(copia);
+    });
+    const mq = trilho.parentElement;
+    mq.addEventListener("touchstart", () => mq.classList.add("parado"), { passive: true });
+    mq.addEventListener("touchend", () => setTimeout(() => mq.classList.remove("parado"), 2500), { passive: true });
+  }
+  const avVideo = document.querySelector(".aval-video");
+  if (avVideo && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!avVideo.src) { avVideo.src = celular ? avVideo.dataset.srcCel : avVideo.dataset.src; }
+        const p = avVideo.play(); if (p && p.catch) p.catch(() => {});
+      } else if (avVideo.src) avVideo.pause();
+    }, { rootMargin: "300px 0px" }).observe(avVideo);
+  }
+
   /* ── Números contando do zero quando aparecem na tela ─────────────────── */
   // O número final fica no HTML; só zera na hora de contar e sempre termina no valor certo.
   const contadores = document.querySelectorAll("[data-contar]");

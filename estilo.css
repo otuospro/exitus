@@ -791,3 +791,28 @@ h3 { font-weight: 600; }
 @media (max-width: 760px) {
   .rodape-gigante { font-size: 25vw; line-height: .9; letter-spacing: -.01em; padding-bottom: 6px; text-align: center; }
 }
+
+/* Chamada final com a foto da noiva à direita, fundindo no escuro */
+.chamada { min-height: 100vh; align-items: center; }
+.chamada-fundo {
+  left: auto; right: 0; width: 60%; object-position: 50% 18%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+}
+.chamada::before {
+  background: linear-gradient(to bottom, var(--fundo) 0%, rgb(21 17 12 / 0) 18%, rgb(21 17 12 / 0) 80%, var(--fundo) 100%);
+}
+.chamada-conteudo { position: relative; }
+.chamada h2 { max-width: 13ch; }
+@media (max-width: 760px) {
+  .chamada { min-height: 100svh; align-items: end; padding-bottom: 9vh; }
+  .chamada-fundo { width: 100%; object-position: 50% 15%; -webkit-mask-image: none; mask-image: none; }
+  .chamada::before { background: linear-gradient(to bottom, var(--fundo) 0%, rgb(21 17 12 / 0) 14%, rgb(21 17 12 / .1) 45%, rgb(21 17 12 / .88) 72%, var(--fundo) 100%); }
+  .chamada h2 { font-size: clamp(36px, 10vw, 48px); margin-bottom: 26px; }
+}
+@media (max-width: 760px) {
+  .chamada { min-height: 0; display: block; padding: 0 0 10vh; }
+  .chamada-fundo { position: relative; inset: auto; display: block; width: 100%; height: 72svh; object-position: 50% 12%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%); }
+  .chamada::before { display: none; }
+  .chamada-conteudo { margin-top: -12svh; padding: 0 var(--gutter); }
+}

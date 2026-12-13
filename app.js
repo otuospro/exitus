@@ -127,21 +127,26 @@
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /* ── Números contando do zero quando aparecem na tela ─────────────────── */
+  // O número final fica no HTML; só zera na hora de contar e sempre termina no valor certo.
   const contadores = document.querySelectorAll("[data-contar]");
-  if (contadores.length) {
+  if (contadores.length && !reduzir && "IntersectionObserver" in window) {
     const escrever = (el, v) => (el.textContent = v + (el.dataset.sufixo || ""));
-    contadores.forEach((el) => escrever(el, 0));
+    const contar = (el) => {
+      if (el.dataset.contado) return;
+      el.dataset.contado = "1";
+      const alvo = +el.dataset.contar, dur = 1800, t0 = Date.now();
+      const passo = () => {
+        const p = Math.min((Date.now() - t0) / dur, 1);
+        escrever(el, Math.round(alvo * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) setTimeout(passo, 30);
+      };
+      passo();
+    };
     const ioNum = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       ioNum.unobserve(e.target);
-      const el = e.target, alvo = +el.dataset.contar, dur = 1800, t0 = performance.now();
-      const passo = (t) => {
-        const p = Math.min((t - t0) / dur, 1);
-        escrever(el, Math.round(alvo * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(passo);
-      };
-      requestAnimationFrame(passo);
-    }), { threshold: 0.6 });
+      contar(e.target);
+    }), { threshold: 0, rootMargin: "0px 0px -15% 0px" });
     contadores.forEach((el) => ioNum.observe(el));
   }
 

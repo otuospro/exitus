@@ -152,7 +152,7 @@
   /* ── Números contando do zero quando aparecem na tela ─────────────────── */
   // O número final fica no HTML; só zera na hora de contar e sempre termina no valor certo.
   const contadores = document.querySelectorAll("[data-contar]");
-  if (contadores.length && !reduzir && "IntersectionObserver" in window) {
+  if (contadores.length && "IntersectionObserver" in window) {
     const escrever = (el, v) => (el.textContent = v + (el.dataset.sufixo || ""));
     const contar = (el) => {
       if (el.dataset.contado) return;

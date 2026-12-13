@@ -139,6 +139,7 @@
     mq.addEventListener("touchend", () => setTimeout(() => mq.classList.remove("parado"), 2500), { passive: true });
   }
   const avVideo = document.querySelector(".aval-video");
+  if (avVideo && celular && avVideo.dataset.posterCel) avVideo.poster = avVideo.dataset.posterCel;
   if (avVideo && "IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {

@@ -126,6 +126,25 @@
   document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /* ── Números contando do zero quando aparecem na tela ─────────────────── */
+  const contadores = document.querySelectorAll("[data-contar]");
+  if (contadores.length) {
+    const escrever = (el, v) => (el.textContent = v + (el.dataset.sufixo || ""));
+    contadores.forEach((el) => escrever(el, 0));
+    const ioNum = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      ioNum.unobserve(e.target);
+      const el = e.target, alvo = +el.dataset.contar, dur = 1800, t0 = performance.now();
+      const passo = (t) => {
+        const p = Math.min((t - t0) / dur, 1);
+        escrever(el, Math.round(alvo * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    }), { threshold: 0.6 });
+    contadores.forEach((el) => ioNum.observe(el));
+  }
+
   /* ── Acervo por cor: cada cor abre o WhatsApp pedindo aqueles modelos ─── */
   document.querySelectorAll("[data-cor]").forEach((a) => {
     const num = String((S.whatsapp && S.whatsapp.numero) || "").replace(/\D/g, "");

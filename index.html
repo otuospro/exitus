@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
-  <link rel="stylesheet" href="estilo.css?v=8">
+  <link rel="stylesheet" href="estilo.css?v=15">
 </head>
 <body>
 
@@ -230,23 +230,99 @@
     </div>
   </section>
 
-  <!-- 04 · QUEM JÁ VESTIU + BAZAR -->
+  <!-- 04 · O ATELIÊ POR DENTRO (vídeo real do ateliê) -->
+  <section id="por-dentro" class="secao">
+    <div class="secao-grade por-dentro-grade">
+      <div class="painel revelar">
+        <span class="rotulo">04</span>
+        <h2>Veja o ateliê por dentro</h2>
+        <p>Provador amplo, espelhos e muita luz. É aqui que você prova os modelos com calma, com uma consultora ao seu lado.</p>
+        <p>Renda, tule, véu longo, tomara que caia, ombro a ombro: o acervo de noivas é grande, e cada vestido pode ser ajustado para você.</p>
+        <a href="#contato" class="botao">Quero provar</a>
+      </div>
+      <figure class="por-dentro-video revelar">
+        <div class="espelho">
+          <video src="assets/video/atelie.mp4" poster="assets/video/atelie.webp" autoplay muted loop playsinline preload="metadata" aria-label="Noiva provando vestidos no provador da Exitus"></video>
+          <svg class="espelho-moldura" viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 178V50A50 50 0 0 1 100 50V178"/>
+          </svg>
+          <svg class="espelho-costura" viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 178V50A50 50 0 0 1 100 50V178"/>
+          </svg>
+        </div>
+        <figcaption>sala exclusiva de noivas</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 05 · QUEM JÁ VESTIU + BAZAR -->
   <section id="prova" class="secao secao--larga">
     <div class="painel painel--cabecalho revelar">
-      <span class="rotulo">04</span>
+      <span class="rotulo">05</span>
       <h2>Quem já vestiu Exitus</h2>
     </div>
     <div class="numeros revelar">
-      <div><strong>25+</strong><span>anos realizando sonhos em Anápolis</span></div>
-      <div><strong>4,4</strong><span>de nota no Google, em 138 avaliações</span></div>
-      <div><strong>36 mil</strong><span>pessoas acompanham o acervo no Instagram</span></div>
+      <div><strong data-contar="25" data-sufixo="+">25+</strong><span>anos realizando sonhos em Anápolis</span></div>
+      <div><strong data-contar="95">95</strong><span>avaliações 5 estrelas no Google</span></div>
+      <div><strong data-contar="36" data-sufixo=" mil">36 mil</strong><span>pessoas acompanham o acervo no Instagram</span></div>
+    </div>
+    <div class="depoimentos">
+        <article class="depoimento revelar">
+          <header>
+            <span class="dep-avatar" aria-hidden="true">D</span>
+            <span class="dep-quem"><strong>Débora G.</strong><small>Cliente</small></span>
+            <svg class="dep-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          </header>
+          <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+          <blockquote>“A experiência é única. Madalena é uma pessoa diferenciada; consegue compreender o que a gente quer e te proporciona uma experiência incrível. O ambiente é lindíssimo. Variedade enorme de vestidos e tem para todos os gostos.”</blockquote>
+        </article>
+        <article class="depoimento revelar">
+          <header>
+            <span class="dep-avatar" aria-hidden="true">S</span>
+            <span class="dep-quem"><strong>Samara V.</strong><small>Madrinha</small></span>
+            <svg class="dep-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          </header>
+          <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+          <blockquote>“Eles são a minha escolha há muitos anos e nunca me arrependo. Fui madrinha e o vestido estava simplesmente impecável! Super recomendo: confiança e qualidade em cada detalhe.”</blockquote>
+        </article>
+        <article class="depoimento revelar">
+          <header>
+            <span class="dep-avatar" aria-hidden="true">L</span>
+            <span class="dep-quem"><strong>Lili Assessoria</strong><small>Assessoria de casamentos</small></span>
+            <svg class="dep-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          </header>
+          <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+          <blockquote>“Sempre indico para minhas clientes! (…) Os vestidos são sempre os mais maravilhosos. Uso e indico! Fora a sala de noivas que é um encanto!”</blockquote>
+        </article>
+        <article class="depoimento revelar">
+          <header>
+            <span class="dep-avatar" aria-hidden="true">A</span>
+            <span class="dep-quem"><strong>Adriane C.</strong><small>Cliente</small></span>
+            <svg class="dep-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          </header>
+          <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+          <blockquote>“Atendimento acolhedor e atencioso, vestidos de ótima qualidade, caimento impecável, profissionais de primeira linha, ambiente aconchegante e de fácil localização e estacionamento.”</blockquote>
+        </article>
+        <article class="depoimento revelar">
+          <header>
+            <span class="dep-avatar" aria-hidden="true">E</span>
+            <span class="dep-quem"><strong>Edlamar M.</strong><small>Cliente há mais de 20 anos</small></span>
+            <svg class="dep-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          </header>
+          <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+          <blockquote>“Atendimento vip, amo o serviço prestado neste lugar e não trocaria por outro de jeito nenhum. Nota 1000.”</blockquote>
+        </article>
+        <article class="depoimento revelar">
+          <header>
+            <span class="dep-avatar" aria-hidden="true">J</span>
+            <span class="dep-quem"><strong>Jaqueline L.</strong><small>Cliente</small></span>
+            <svg class="dep-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          </header>
+          <p class="dep-estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+          <blockquote>“Muitas opções que fica até na dúvida de qual escolher. Cada um mais lindo que o outro, e o atendimento das meninas e da Dona nota 10.”</blockquote>
+        </article>
     </div>
     <div class="cartoes cartoes--dois">
-      <article class="painel cartao revelar">
-        <h3>O que as clientes mais elogiam</h3>
-        <p>O atendimento acolhedor, a variedade de modelos para todos os gostos e bolsos, o acabamento de alta costura e a sala de noivas.</p>
-        <a class="link-ouro" href="https://www.google.com/maps/search/?api=1&amp;query=Exitus+Festas+e+Noivas+An%C3%A1polis" target="_blank" rel="noopener">Ler as avaliações no Google</a>
-      </article>
       <article class="painel cartao revelar">
         <h3>Bazar Exitus</h3>
         <p>Peças do acervo também são vendidas no Bazar Exitus. As novidades são avisadas no grupo de WhatsApp do bazar.</p>
@@ -255,12 +331,12 @@
     </div>
   </section>
 
-  <!-- 05 · CONTATO + VISITE -->
+  <!-- 06 · CONTATO + VISITE -->
   <section id="contato" class="secao secao--contato">
     <img class="arte arte--fundo arte--suave" src="assets/img/contato.webp" alt="" loading="lazy">
     <div class="contato-grade">
       <div class="painel painel--form revelar">
-        <span class="rotulo">05</span>
+        <span class="rotulo">06</span>
         <h2>Agende seu horário</h2>
         <p>Preencha e a gente continua a conversa pelo WhatsApp.</p>
         <form class="form" novalidate>
@@ -330,6 +406,6 @@
 </a>
 
 <script src="config.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

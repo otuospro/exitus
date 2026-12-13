@@ -781,3 +781,13 @@ h3 { font-weight: 600; }
 .espaco-tour strong { font-size: 18px; }
 .espaco-tour span { font-size: 13px; }
 @media (max-width: 900px) { .espaco-tour { aspect-ratio: 4 / 5; } }
+
+/* "Exitus" gigante do rodapé: traços mais firmes para ler bem (o "t" sumia e virava "l") */
+.rodape-gigante {
+  font-weight: 600; font-variation-settings: "opsz" 20; font-optical-sizing: none;
+  background: linear-gradient(to bottom, #d8bc72 0%, #c2a55a 45%, rgb(194 165 90 / .35) 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+@media (max-width: 760px) {
+  .rodape-gigante { font-size: 25vw; line-height: .9; letter-spacing: -.01em; padding-bottom: 6px; text-align: center; }
+}

@@ -30,8 +30,8 @@
     <span class="marca-nome">Exitus<small>festas &amp; noivas</small></span>
   </a>
   <nav class="menu" aria-label="Seções">
-    <a href="#historia">Nossa história</a>
     <a href="#ocasioes">Acervo</a>
+    <a href="#historia">Nossa história</a>
     <a href="#como-funciona">Como funciona</a>
     <a href="#visite">Visite</a>
     <a href="#contato" class="menu-cta">Agendar horário</a>
@@ -68,25 +68,11 @@
     </div>
   </section>
 
-  <!-- 01 · NOSSA HISTÓRIA -->
-  <section id="historia" class="secao">
-    <img class="arte arte--direita arte--retrato" src="assets/img/marta.webp" alt="A estilista Marta Ferreira de Sena ao lado de uma noiva" loading="lazy">
-    <div class="secao-grade">
-      <div class="painel revelar">
-        <span class="rotulo">01</span>
-        <h2>Um ateliê feito de mãos que costuram há décadas</h2>
-        <p>A Exitus nasceu em Anápolis há mais de 25 anos e é uma empresa de empreendedoras. Os vestidos têm a assinatura da estilista Marta Ferreira de Sena, que há mais de 30 anos desenha e costura para a casa.</p>
-        <p>Tem cliente que volta há mais de 20 anos, e assessoria de casamento que indica a casa às suas noivas. É essa confiança que a gente cuida a cada prova.</p>
-        <a class="link-ouro" href="https://www.instagram.com/martaferreiradesena/" target="_blank" rel="noopener">Conheça o trabalho da Marta no Instagram</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 · OCASIÕES E ACERVO POR COR -->
+  <!-- ACERVO: OCASIÕES E ACERVO POR COR -->
   <section id="ocasioes" class="secao secao--larga">
     <img class="arte arte--fundo" src="assets/img/servicos.webp" alt="" loading="lazy">
     <div class="painel painel--cabecalho revelar">
-      <span class="rotulo">02</span>
+      <span class="rotulo">Acervo</span>
       <h2>Um vestido para cada momento</h2>
     </div>
     <div class="cartoes">
@@ -212,29 +198,11 @@
     </div>
   </section>
 
-  <!-- 03 · COMO FUNCIONA -->
-  <section id="como-funciona" class="secao">
-    <img class="arte arte--esquerda arte--retrato" src="assets/img/noiva.webp" alt="Noiva com vestido de renda e capa bordada da Exitus" loading="lazy">
-    <div class="secao-grade secao-grade--direita">
-      <div class="painel revelar">
-        <span class="rotulo">03</span>
-        <h2>Como funciona</h2>
-        <ol class="passos">
-          <li><strong>Agende pelo WhatsApp</strong><span>O atendimento é com hora marcada. Uma consultora reserva o seu horário e já pergunta a ocasião e a data da festa.</span></li>
-          <li><strong>Venha provar</strong><span>Você prova os modelos com calma. Noivas usam a sala exclusiva de noivas.</span></li>
-          <li><strong>Escolha o jeito</strong><span><b>Locação:</b> você usa e devolve. <b>Compra:</b> o vestido fica com você. <b>Sob medida:</b> a peça é feita para você, no ateliê.</span></li>
-          <li><strong>Ajustes e retirada</strong><span>Combinamos com você os ajustes e a data de retirada.</span></li>
-        </ol>
-        <p class="nota">Noivas: fale com a consultora sobre a antecedência ideal para a data do seu casamento.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · O ATELIÊ POR DENTRO (vídeo real do ateliê) -->
+  <!-- O ATELIÊ POR DENTRO (vídeo real do ateliê) -->
   <section id="por-dentro" class="secao">
     <div class="secao-grade por-dentro-grade">
       <div class="painel revelar">
-        <span class="rotulo">04</span>
+        <span class="rotulo">O provador</span>
         <h2>Veja o ateliê por dentro</h2>
         <p>Provador amplo, espelhos e muita luz. É aqui que você prova os modelos com calma, com uma consultora ao seu lado.</p>
         <p>Renda, tule, véu longo, tomara que caia, ombro a ombro: o acervo de noivas é grande, e cada vestido pode ser ajustado para você.</p>
@@ -255,10 +223,10 @@
     </div>
   </section>
 
-  <!-- 05 · QUEM JÁ VESTIU + BAZAR -->
+  <!-- QUEM JÁ VESTIU + BAZAR -->
   <section id="prova" class="secao secao--larga">
     <div class="painel painel--cabecalho revelar">
-      <span class="rotulo">05</span>
+      <span class="rotulo">Quem já vestiu</span>
       <h2>Quem já vestiu Exitus</h2>
     </div>
     <div class="numeros revelar">
@@ -341,52 +309,79 @@
     </div>
   </section>
 
-  <!-- 06 · AGENDAR (formulário) -->
-  <section id="contato" class="secao secao--contato">
-    <div class="contato-grade contato-grade--uma">
-      <div class="painel painel--form revelar">
-        <span class="rotulo">06</span>
-        <h2>Agende seu horário</h2>
-        <p>Preencha e a gente continua a conversa pelo WhatsApp.</p>
-        <form class="form" novalidate>
-          <div class="campo">
-            <label for="f-nome">Nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" required>
-          </div>
-          <div class="campo">
-            <label for="f-tel">WhatsApp</label>
-            <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
-          </div>
-          <div class="campo">
-            <label for="f-ocasiao">Ocasião</label>
-            <select id="f-ocasiao" name="ocasiao">
-              <option value="">Escolha</option>
-              <option>Noiva</option>
-              <option>Casamento civil</option>
-              <option>Mãe dos noivos</option>
-              <option>Madrinha</option>
-              <option>Formanda</option>
-              <option>Debutante</option>
-              <option>Outra festa</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="f-data">Data do evento</label>
-            <input id="f-data" name="data" placeholder="ex.: 14 de março de 2027">
-          </div>
-          <div class="campo campo--inteiro">
-            <label for="f-msg">Mensagem</label>
-            <textarea id="f-msg" name="mensagem" rows="3" placeholder="Cor, modelo, tamanho, se quer alugar, comprar ou sob medida…"></textarea>
-          </div>
-          <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="botao campo--inteiro">Enviar</button>
-          <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
-        </form>
+  <!-- NOSSA HISTÓRIA -->
+  <section id="historia" class="secao">
+    <img class="arte arte--direita arte--retrato" src="assets/img/marta.webp" alt="A estilista Marta Ferreira de Sena ao lado de uma noiva" loading="lazy">
+    <div class="secao-grade">
+      <div class="painel revelar">
+        <span class="rotulo">Nossa história</span>
+        <h2>Um ateliê feito de mãos que costuram há décadas</h2>
+        <p>A Exitus nasceu em Anápolis há mais de 25 anos e é uma empresa de empreendedoras. Os vestidos têm a assinatura da estilista Marta Ferreira de Sena, que há mais de 30 anos desenha e costura para a casa.</p>
+        <p>Tem cliente que volta há mais de 20 anos, e assessoria de casamento que indica a casa às suas noivas. É essa confiança que a gente cuida a cada prova.</p>
+        <a class="link-ouro" href="https://www.instagram.com/martaferreiradesena/" target="_blank" rel="noopener">Conheça o trabalho da Marta no Instagram</a>
       </div>
     </div>
   </section>
 
-  <!-- 07 · NOSSO ESPAÇO -->
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" class="secao">
+    <img class="arte arte--esquerda arte--retrato" src="assets/img/noiva.webp" alt="Noiva com vestido de renda e capa bordada da Exitus" loading="lazy">
+    <div class="secao-grade secao-grade--direita">
+      <div class="painel revelar">
+        <span class="rotulo">Passo a passo</span>
+        <h2>Como funciona</h2>
+        <ol class="passos">
+          <li><strong>Agende pelo WhatsApp</strong><span>O atendimento é com hora marcada. Uma consultora reserva o seu horário e já pergunta a ocasião e a data da festa.</span></li>
+          <li><strong>Venha provar</strong><span>Você prova os modelos com calma. Noivas usam a sala exclusiva de noivas.</span></li>
+          <li><strong>Escolha o jeito</strong><span><b>Locação:</b> você usa e devolve. <b>Compra:</b> o vestido fica com você. <b>Sob medida:</b> a peça é feita para você, no ateliê.</span></li>
+          <li><strong>Ajustes e retirada</strong><span>Combinamos com você os ajustes e a data de retirada.</span></li>
+        </ol>
+        <p class="nota">Noivas: fale com a consultora sobre a antecedência ideal para a data do seu casamento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section id="duvidas" class="faq">
+    <div class="faq-cabeca revelar">
+      <span class="sobre-titulo">Perguntas frequentes</span>
+      <h2>Tudo para você chegar <em>tranquila.</em></h2>
+      <p>As respostas para as dúvidas mais comuns antes da primeira prova.</p>
+    </div>
+    <div class="faq-lista revelar">
+      <details>
+        <summary>Preciso agendar horário?</summary>
+        <p>Sim. O atendimento é com hora marcada, feito por uma consultora. É só chamar no WhatsApp e escolher o melhor dia. As sextas-feiras costumam ser os dias mais cheios.</p>
+      </details>
+      <details>
+        <summary>Vocês alugam, vendem ou fazem sob medida?</summary>
+        <p>Os três. Você pode alugar um vestido do acervo, comprar ou encomendar uma peça sob medida, criada pela nossa estilista.</p>
+      </details>
+      <details>
+        <summary>Para quais ocasiões vocês têm vestidos?</summary>
+        <p>Noivas, casamento civil, mães dos noivos, madrinhas, formandas, debutantes e outras festas.</p>
+      </details>
+      <details>
+        <summary>Com quanta antecedência devo procurar o ateliê?</summary>
+        <p>Quanto antes, melhor, principalmente para noivas e peças sob medida. Fale com a gente pelo WhatsApp com a data do seu evento e a consultora confirma a agenda.</p>
+      </details>
+      <details>
+        <summary>Quais são as formas de pagamento?</summary>
+        <p>Crédito, débito, cheque e pagamento por aproximação.</p>
+      </details>
+      <details>
+        <summary>O ateliê tem acessibilidade e estacionamento?</summary>
+        <p>Sim. Temos banheiro e assento acessíveis para cadeirantes, e é fácil estacionar perto do ateliê.</p>
+      </details>
+      <details>
+        <summary>O que é o Bazar Exitus?</summary>
+        <p>É a venda de peças do nosso acervo. As novidades são avisadas no grupo de WhatsApp do bazar.</p>
+      </details>
+      <p class="faq-mais">Ainda ficou com dúvida? <a class="link-ouro" data-whats="Olá! Tenho uma dúvida sobre o ateliê Exitus.">Fale com a gente</a></p>
+    </div>
+  </section>
+
+  <!-- NOSSO ESPAÇO -->
   <section id="visite" class="espaco">
     <div class="espaco-cabeca revelar">
       <span class="sobre-titulo">Nosso espaço</span>
@@ -436,43 +431,48 @@
     </div>
   </section>
 
-  <!-- PERGUNTAS FREQUENTES -->
-  <section id="duvidas" class="faq">
-    <div class="faq-cabeca revelar">
-      <span class="sobre-titulo">Perguntas frequentes</span>
-      <h2>Tudo para você chegar <em>tranquila.</em></h2>
-      <p>As respostas para as dúvidas mais comuns antes da primeira prova.</p>
-    </div>
-    <div class="faq-lista revelar">
-      <details>
-        <summary>Preciso agendar horário?</summary>
-        <p>Sim. O atendimento é com hora marcada, feito por uma consultora. É só chamar no WhatsApp e escolher o melhor dia. As sextas-feiras costumam ser os dias mais cheios.</p>
-      </details>
-      <details>
-        <summary>Vocês alugam, vendem ou fazem sob medida?</summary>
-        <p>Os três. Você pode alugar um vestido do acervo, comprar ou encomendar uma peça sob medida, criada pela nossa estilista.</p>
-      </details>
-      <details>
-        <summary>Para quais ocasiões vocês têm vestidos?</summary>
-        <p>Noivas, casamento civil, mães dos noivos, madrinhas, formandas, debutantes e outras festas.</p>
-      </details>
-      <details>
-        <summary>Com quanta antecedência devo procurar o ateliê?</summary>
-        <p>Quanto antes, melhor, principalmente para noivas e peças sob medida. Fale com a gente pelo WhatsApp com a data do seu evento e a consultora confirma a agenda.</p>
-      </details>
-      <details>
-        <summary>Quais são as formas de pagamento?</summary>
-        <p>Crédito, débito, cheque e pagamento por aproximação.</p>
-      </details>
-      <details>
-        <summary>O ateliê tem acessibilidade e estacionamento?</summary>
-        <p>Sim. Temos banheiro e assento acessíveis para cadeirantes, e é fácil estacionar perto do ateliê.</p>
-      </details>
-      <details>
-        <summary>O que é o Bazar Exitus?</summary>
-        <p>É a venda de peças do nosso acervo. As novidades são avisadas no grupo de WhatsApp do bazar.</p>
-      </details>
-      <p class="faq-mais">Ainda ficou com dúvida? <a class="link-ouro" data-whats="Olá! Tenho uma dúvida sobre o ateliê Exitus.">Fale com a gente</a></p>
+  <!-- AGENDAR (formulário): último bloco antes do rodapé -->
+  <section id="contato" class="secao secao--contato">
+    <div class="contato-grade contato-grade--uma">
+      <div class="painel painel--form revelar">
+        <span class="rotulo">Agendamento</span>
+        <h2>Agende seu horário</h2>
+        <p>Preencha e a gente continua a conversa pelo WhatsApp.</p>
+        <form class="form" novalidate>
+          <div class="campo">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="f-tel">WhatsApp</label>
+            <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="campo">
+            <label for="f-ocasiao">Ocasião</label>
+            <select id="f-ocasiao" name="ocasiao">
+              <option value="">Escolha</option>
+              <option>Noiva</option>
+              <option>Casamento civil</option>
+              <option>Mãe dos noivos</option>
+              <option>Madrinha</option>
+              <option>Formanda</option>
+              <option>Debutante</option>
+              <option>Outra festa</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-data">Data do evento</label>
+            <input id="f-data" name="data" placeholder="ex.: 14 de março de 2027">
+          </div>
+          <div class="campo campo--inteiro">
+            <label for="f-msg">Mensagem</label>
+            <textarea id="f-msg" name="mensagem" rows="3" placeholder="Cor, modelo, tamanho, se quer alugar, comprar ou sob medida…"></textarea>
+          </div>
+          <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="botao campo--inteiro">Enviar</button>
+          <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -490,10 +490,10 @@
     </div>
     <nav class="rodape-col" aria-label="Ateliê">
       <span class="sobre-titulo">Ateliê</span>
-      <a href="#historia">Nossa história</a>
-      <a href="#como-funciona">Como funciona</a>
       <a href="#por-dentro">Por dentro</a>
       <a href="#prova">Avaliações</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <nav class="rodape-col" aria-label="Ocasiões">

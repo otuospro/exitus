@@ -153,7 +153,11 @@
   // O número final fica no HTML; só zera na hora de contar e sempre termina no valor certo.
   const contadores = document.querySelectorAll("[data-contar]");
   if (contadores.length && "IntersectionObserver" in window) {
-    const escrever = (el, v) => (el.textContent = v + (el.dataset.sufixo || ""));
+    // Com <span class="num">, só o número muda e o sinal (ex.: "+") fica fixo com estilo próprio
+    const escrever = (el, v) => {
+      const num = el.querySelector(".num");
+      if (num) num.textContent = v; else el.textContent = v + (el.dataset.sufixo || "");
+    };
     const contar = (el) => {
       if (el.dataset.contado) return;
       el.dataset.contado = "1";

@@ -590,6 +590,9 @@ h3 { font-weight: 600; }
 .depoimento blockquote { margin: 0; color: #efe5d1; font-size: 16px; line-height: 1.6; }
 .dep-todas { margin-top: 6px; }
 .numeros strong { font-variant-numeric: tabular-nums; }
+/* O "+" da Bodoni é um fio quase invisível: desenhado na fonte do texto, mais firme */
+.numeros strong span { font-size: inherit; color: inherit; }
+.numeros strong .mais { font: 500 .6em/1 var(--fonte-texto); vertical-align: .55em; margin-left: .08em; }
 
 /* ══ 05 · Faixa de avaliações com vídeo de flores e carrossel contínuo ═══ */
 .avaliacoes {

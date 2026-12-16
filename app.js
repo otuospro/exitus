@@ -18,7 +18,7 @@
     const numero = cine.querySelector(".cap-num");
     const barra = cine.querySelector(".cap-barra i");
     // Quando cada capítulo começa no filme (0 a 1): linha, renda, costura, ajuste, vestido, noiva
-    const inicios = [0, 0.17, 0.312, 0.447, 0.58, 0.85];
+    const inicios = [0, 0.157, 0.32, 0.5, 0.635, 0.862];
     let capAtual = 0;
     let alvo = 0, atual = 0, desenhado = -1;
 

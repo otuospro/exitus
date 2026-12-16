@@ -853,6 +853,8 @@ h3 { font-weight: 600; }
 @media (min-width: 761px) and (min-aspect-ratio: 4/5) {
   .cap--longo { width: min(25vw, 480px); }
   .cap--fim { width: min(26vw, 500px); }
+  .cap--curto { width: min(19.5vw, 380px); }
+  .cap--curto .cap-titulo { font-size: clamp(32px, 3.5vw, 66px); }
   .cap--longo .cap-titulo { font-size: clamp(30px, 3.3vw, 62px); }
 }
 .cap-texto { margin: 0; max-width: 25em; font-size: clamp(16px, 1.3vw, 21px); font-weight: 500; color: #fff8ea; text-shadow: 0 1px 10px rgb(21 17 12 / .9); }

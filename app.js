@@ -13,7 +13,13 @@
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
-    const momentos = [...cine.querySelectorAll(".momento")];
+    const caps = [...cine.querySelectorAll(".cap")];
+    const indice = [...cine.querySelectorAll(".cap-indice span")];
+    const numero = cine.querySelector(".cap-num");
+    const barra = cine.querySelector(".cap-barra i");
+    // Quando cada capítulo começa no filme (0 a 1): linha, renda, costura, ajuste, vestido, noiva
+    const inicios = [0, 0.17, 0.312, 0.447, 0.58, 0.85];
+    let capAtual = 0;
     let alvo = 0, atual = 0, desenhado = -1;
 
     const carregar = (i) => {
@@ -57,9 +63,21 @@
       if (j < 0 || (j === desenhado && !forcar)) return;
       const img = quadros[j];
       const cw = canvas.width, ch = canvas.height;
-      const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
+      const emPe = cw / ch < 0.8;
+      const topoPx = (emPe ? 62 : 46) * (cw / (canvas.clientWidth || cw)); // o vestido começa abaixo do menu
+      // Em pé (celular): a cena ocupa a parte de cima e o texto fica embaixo, no escuro
+      const alturaMin = emPe ? ch * 0.7 : ch - topoPx;
+      const escala = Math.max(cw / img.naturalWidth, alturaMin / img.naturalHeight);
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      // Tela larga: mostra o carretel inteiro no começo e sobe para o decote quando o vestido aparece
+      const t = Math.min(1, j / (total * 0.2)), suave = t * t * (3 - 2 * t);
+      const y = emPe ? topoPx : topoPx + (ch - h - topoPx) * (1 - suave);
+      ctx.fillStyle = "#15110c";
+      ctx.fillRect(0, 0, cw, ch);
+      // No fim, em pé, a câmera acompanha o rosto da noiva, que olha para a esquerda
+      const f = emPe ? Math.min(1, Math.max(0, (j / total - 0.85) / 0.13)) : 0;
+      const x = Math.min(0, (cw - w) / 2 + f * f * (3 - 2 * f) * h * 0.1);
+      ctx.drawImage(img, x, y, w, h);
       desenhado = j;
     }
 
@@ -69,11 +87,17 @@
       return Math.min(1, Math.max(0, -r.top / (curso || 1)));
     };
 
-    const atualizarMomentos = (p) => {
-      for (const m of momentos) {
-        const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
-        m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
+    const atualizarCapitulos = (p) => {
+      let n = 0;
+      inicios.forEach((v, i) => { if (p >= v) n = i; });
+      if (n !== capAtual) {
+        capAtual = n;
+        caps.forEach((c, i) => c.classList.toggle("ativo", i === n));
+        indice.forEach((c, i) => c.classList.toggle("ativo", i === n));
+        numero.textContent = "0" + (n + 1);
+        cine.classList.toggle("lado-dir", caps[n].classList.contains("cap--dir"));
       }
+      barra.style.transform = `scaleX(${p.toFixed(4)})`;
       cine.classList.toggle("andou", p > 0.02);
     };
 
@@ -82,7 +106,7 @@
       atual += (alvo - atual) * (reduzir ? 1 : 0.18); // suaviza: sensação de filme, não de slide
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
-      atualizarMomentos(atual / (total - 1));
+      atualizarCapitulos(atual / (total - 1));
       requestAnimationFrame(quadro);
     };
 

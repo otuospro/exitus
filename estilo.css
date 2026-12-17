@@ -827,7 +827,7 @@ h3 { font-weight: 600; }
 }
 
 /* ══ Abertura em capítulos: a linha vira vestido ═══════════════════════ */
-.cine { height: 580vh; background: var(--fundo); }
+.cine { height: 630vh; background: var(--fundo); }
 .cap-sombra { position: absolute; inset: 0; pointer-events: none; }
 .cap-sombra::before, .cap-sombra::after { content: ""; position: absolute; inset: 0; transition: opacity .8s var(--ease); }
 .cap-sombra::before { background: linear-gradient(to right, rgb(21 17 12 / .82), rgb(21 17 12 / .5) 26%, transparent 46%); }
@@ -868,6 +868,7 @@ h3 { font-weight: 600; }
   text-shadow: 0 1px 8px rgb(21 17 12 / .95);
 }
 .cap-num { font: 400 clamp(52px, 5vw, 88px)/1 var(--fonte-titulo); color: #dfc47c; margin-bottom: 8px; font-variant-numeric: lining-nums tabular-nums; }
+.cap-indice { text-shadow: 0 1px 8px rgb(21 17 12 / .95), 0 0 18px rgb(21 17 12 / .8); }
 .cap-indice span { padding-right: 13px; border-right: 2px solid transparent; opacity: .72; transition: opacity .4s, color .4s, border-color .4s; }
 .cap-indice span.ativo { opacity: 1; color: #dfc47c; border-color: #dfc47c; font-weight: 600; }
 .cap-pular {
@@ -884,7 +885,7 @@ h3 { font-weight: 600; }
 .cap-barra i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: var(--acento); }
 
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .cine { height: 490vh; }
+  .cine { height: 530vh; }
   .cap-sombra::before, .cap-sombra::after { display: none; }
   .cap-sombra { background: linear-gradient(to bottom, transparent 40%, rgb(21 17 12 / .8) 58%, var(--fundo) 70%); }
   .cap, .cap--dir { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 88px; transform: translateY(22px); }

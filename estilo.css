@@ -827,7 +827,7 @@ h3 { font-weight: 600; }
 }
 
 /* ══ Abertura em capítulos: a linha vira vestido ═══════════════════════ */
-.cine { height: 680vh; background: var(--fundo); }
+.cine { height: 580vh; background: var(--fundo); }
 .cap-sombra { position: absolute; inset: 0; pointer-events: none; }
 .cap-sombra::before, .cap-sombra::after { content: ""; position: absolute; inset: 0; transition: opacity .8s var(--ease); }
 .cap-sombra::before { background: linear-gradient(to right, rgb(21 17 12 / .82), rgb(21 17 12 / .5) 26%, transparent 46%); }
@@ -859,6 +859,9 @@ h3 { font-weight: 600; }
 }
 .cap-texto { margin: 0; max-width: 25em; font-size: clamp(16px, 1.3vw, 21px); font-weight: 500; color: #fff8ea; text-shadow: 0 1px 10px rgb(21 17 12 / .9); }
 .cap .botao { margin-top: 24px; }
+/* 03 Véu: sombra difusa atrás do texto, porque a renda clara passa por ali */
+.cap--renda .cap-texto { max-width: 17em; }
+.cap--renda::before { content: ""; position: absolute; z-index: -1; inset: -190px -230px -190px -260px; pointer-events: none; background: radial-gradient(closest-side, rgb(21 17 12 / .74) 20%, rgb(21 17 12 / .5) 55%, transparent); }
 .cap-indice {
   position: absolute; right: clamp(20px, 2.6vw, 48px); top: 50%; transform: translateY(-50%);
   display: grid; justify-items: end; gap: 11px; font: 500 13px/1.2 var(--fonte-texto); color: #efe5d1;
@@ -881,7 +884,7 @@ h3 { font-weight: 600; }
 .cap-barra i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: var(--acento); }
 
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .cine { height: 580vh; }
+  .cine { height: 490vh; }
   .cap-sombra::before, .cap-sombra::after { display: none; }
   .cap-sombra { background: linear-gradient(to bottom, transparent 40%, rgb(21 17 12 / .8) 58%, var(--fundo) 70%); }
   .cap, .cap--dir { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 88px; transform: translateY(22px); }

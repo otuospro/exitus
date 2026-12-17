@@ -10,6 +10,8 @@
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d");
     const total = S.frames.total;
+    // Numero do quadro no video original: comeco e fim tocam 1 a cada 2 (ver fonte/vestido/abertura-giro.sh)
+    const noVideo = (i) => (i < 8 ? i * 2 + 1 : i < 79 ? i + 8 : i < 105 ? 86 + (i - 78) * 0.44 : i < 157 ? i - 7 : 151 + (i - 157) * 2);
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
@@ -17,8 +19,8 @@
     const indice = [...cine.querySelectorAll(".cap-indice span")];
     const numero = cine.querySelector(".cap-num");
     const barra = cine.querySelector(".cap-barra i");
-    // Quando cada capítulo começa no filme (0 a 1): linha, renda, costura, ajuste, vestido, noiva
-    const inicios = [0, 0.157, 0.32, 0.5, 0.635, 0.862];
+    // Quando cada capítulo começa no filme (0 a 1): vestido, costura, véu, noiva
+    const inicios = [0, 23, 46, 95].map((i) => i / (total - 1));
     let capAtual = 0;
     let alvo = 0, atual = 0, desenhado = -1;
 
@@ -61,7 +63,7 @@
     function desenhar(i, forcar) {
       const j = maisProximo(i);
       if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j];
+      const img = quadros[j], q = noVideo(j);
       const cw = canvas.width, ch = canvas.height;
       const emPe = cw / ch < 0.8;
       const topoPx = (emPe ? 62 : 46) * (cw / (canvas.clientWidth || cw)); // o vestido começa abaixo do menu
@@ -69,15 +71,20 @@
       const alturaMin = emPe ? ch * 0.7 : ch - topoPx;
       const escala = Math.max(cw / img.naturalWidth, alturaMin / img.naturalHeight);
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      // Tela larga: mostra o carretel inteiro no começo e sobe para o decote quando o vestido aparece
-      const t = Math.min(1, j / (total * 0.2)), suave = t * t * (3 - 2 * t);
-      const y = emPe ? topoPx : topoPx + (ch - h - topoPx) * (1 - suave);
+      const y = topoPx;
       ctx.fillStyle = "#15110c";
       ctx.fillRect(0, 0, cw, ch);
       // No fim, em pé, a câmera acompanha o rosto da noiva, que olha para a esquerda
-      const f = emPe ? Math.min(1, Math.max(0, (j / total - 0.85) / 0.13)) : 0;
+      const f = emPe ? Math.min(1, Math.max(0, (q - 96) / 45)) : 0;
       const x = Math.min(0, (cw - w) / 2 + f * f * (3 - 2 * f) * h * 0.1);
-      ctx.drawImage(img, x, y, w, h);
+      // Tela larga: a noiva vira o rosto e a cena desliza para a direita, para o texto não cobrir o rosto.
+      // O vão que abre à esquerda recebe a própria imagem espelhada, sem emenda.
+      const g = emPe ? 0 : Math.min(1, Math.max(0, (q - 117) / 70)), dx = g * g * (3 - 2 * g) * w * 0.14;
+      if (x + dx > 0) {
+        ctx.save(); ctx.translate(x + dx, 0); ctx.scale(-1, 1);
+        ctx.drawImage(img, -1, y, w, h); ctx.restore();
+      }
+      ctx.drawImage(img, x + dx, y, w, h);
       desenhado = j;
     }
 

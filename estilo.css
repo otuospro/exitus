@@ -829,20 +829,20 @@ h3 { font-weight: 600; }
 }
 
 /* ══ Abertura em capítulos: a linha vira vestido ═══════════════════════ */
-.cine { height: 475vh; background: var(--fundo); }
+.cine { height: 428vh; background: var(--fundo); }
 .cap-sombra { position: absolute; inset: 0; pointer-events: none; }
 .cap-sombra::before, .cap-sombra::after { content: ""; position: absolute; inset: 0; transition: opacity .8s var(--ease); }
 .cap-sombra::before { background: linear-gradient(to right, rgb(21 17 12 / .82), rgb(21 17 12 / .5) 26%, transparent 46%); }
-.cap-sombra::after { background: radial-gradient(ellipse 27% 40% at 73% 47%, rgb(21 17 12 / .74), rgb(21 17 12 / .58) 45%, rgb(21 17 12 / .2) 78%, transparent), linear-gradient(to left, rgb(21 17 12 / .5), transparent 22%); opacity: 0; }
-.lado-dir .cap-sombra::before { opacity: 0; }
-.lado-dir .cap-sombra::after { opacity: 1; }
+.cap-sombra::after { background: linear-gradient(to right, rgb(21 17 12 / .62), rgb(21 17 12 / .5) 30%, transparent 56%); opacity: 0; }
+.rosas .cap-sombra::after { opacity: 1; }
+.cap-indice { transition: opacity .5s; }
+.rosas .cap-indice { opacity: 0; }
 .cap {
   position: absolute; left: clamp(20px, 4.5vw, 84px); top: 50%; width: min(32vw, 540px);
   opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 26px));
   transition: opacity .45s var(--ease), transform .8s var(--ease), visibility 0s .45s;
 }
 .cap.ativo { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: .12s, .12s, 0s; }
-.cap--dir { left: auto; right: calc(clamp(20px, 4.5vw, 84px) + 118px); width: min(24vw, 440px); }
 .cap-rotulo { display: block; margin-bottom: 14px; font: 600 14px/1.3 var(--fonte-texto); color: #dfc47c; }
 .cap-rotulo b { display: none; }
 .cap-titulo {
@@ -850,7 +850,6 @@ h3 { font-weight: 600; }
   font-size: clamp(38px, 4.7vw, 88px); line-height: 1.04; letter-spacing: -.015em; text-wrap: balance;
   text-shadow: 0 2px 22px rgb(21 17 12 / .7);
 }
-.cap--dir .cap-titulo { font-size: clamp(34px, 3.9vw, 72px); }
 .cap-titulo em { color: #dfc47c; }
 @media (min-width: 761px) and (min-aspect-ratio: 4/5) {
   .cap--longo { width: min(25vw, 480px); }
@@ -862,8 +861,6 @@ h3 { font-weight: 600; }
 .cap-texto { margin: 0; max-width: 25em; font-size: clamp(16px, 1.3vw, 21px); font-weight: 500; color: #fff8ea; text-shadow: 0 1px 10px rgb(21 17 12 / .9); }
 .cap .botao { margin-top: 24px; }
 /* 03 Véu: sombra difusa atrás do texto, porque a renda clara passa por ali */
-.cap--renda .cap-texto { max-width: 17em; }
-.cap--renda::before { content: ""; position: absolute; z-index: -1; inset: -190px -230px -190px -260px; pointer-events: none; background: radial-gradient(closest-side, rgb(21 17 12 / .74) 20%, rgb(21 17 12 / .5) 55%, transparent); }
 .cap-indice {
   position: absolute; right: clamp(20px, 2.6vw, 48px); top: 50%; transform: translateY(-50%);
   display: grid; justify-items: end; gap: 11px; font: 500 13px/1.2 var(--fonte-texto); color: #efe5d1;
@@ -887,7 +884,7 @@ h3 { font-weight: 600; }
 .cap-barra i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: var(--acento); }
 
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .cine { height: 405vh; }
+  .cine { height: 367vh; }
   .cap-sombra::before, .cap-sombra::after { display: none; }
   .cap-sombra { background: linear-gradient(to bottom, transparent 40%, rgb(21 17 12 / .8) 58%, var(--fundo) 70%); }
   .cap, .cap--dir { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 88px; transform: translateY(22px); }

@@ -10,8 +10,6 @@
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d");
     const total = S.frames.total;
-    // Numero do quadro no video da noiva, que comeca no 88: guia o deslize da cena no fim (ver fonte/vestido/abertura-giro.sh)
-    const noVideo = (i) => (i < 88 ? 0 : i < 110 ? i + 10 : i < 125 ? 120 + (i - 110) * 2 : 151 + (i - 125) * 2);
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
@@ -19,8 +17,8 @@
     const indice = [...cine.querySelectorAll(".cap-indice span")];
     const numero = cine.querySelector(".cap-num");
     const barra = cine.querySelector(".cap-barra i");
-    // Quando cada capítulo começa no filme (0 a 1): vestido, costura, véu, noiva
-    const inicios = [0, 23, 46, 96].map((i) => i / (total - 1));
+    // Quando cada capítulo começa no filme (0 a 1): portas, jardim, buquê
+    const inicios = [0, 34, 66].map((i) => i / (total - 1));
     let capAtual = 0;
     let alvo = 0, atual = 0, desenhado = -1;
 
@@ -63,10 +61,10 @@
     function desenhar(i, forcar) {
       const j = maisProximo(i);
       if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j], q = noVideo(j);
+      const img = quadros[j];
       const cw = canvas.width, ch = canvas.height;
       const emPe = cw / ch < 0.8;
-      const topoPx = (emPe ? 62 : 46) * (cw / (canvas.clientWidth || cw)); // o vestido começa abaixo do menu
+      const topoPx = (emPe ? 62 : 46) * (cw / (canvas.clientWidth || cw)); // a cena começa abaixo do menu
       // Em pé (celular): a cena ocupa a parte de cima e o texto fica embaixo, no escuro
       const alturaMin = emPe ? ch * 0.7 : ch - topoPx;
       const escala = Math.max(cw / img.naturalWidth, alturaMin / img.naturalHeight);
@@ -74,17 +72,7 @@
       const y = topoPx;
       ctx.fillStyle = "#15110c";
       ctx.fillRect(0, 0, cw, ch);
-      // No fim, em pé, a câmera acompanha o rosto da noiva, que olha para a esquerda
-      const f = emPe ? Math.min(1, Math.max(0, (q - 96) / 45)) : 0;
-      const x = Math.min(0, (cw - w) / 2 + f * f * (3 - 2 * f) * h * 0.1);
-      // Tela larga: a noiva vira o rosto e a cena desliza para a direita, para o texto não cobrir o rosto.
-      // O vão que abre à esquerda recebe a própria imagem espelhada, sem emenda.
-      const g = emPe ? 0 : Math.min(1, Math.max(0, (q - 117) / 70)), dx = g * g * (3 - 2 * g) * w * 0.14;
-      if (x + dx > 0) {
-        ctx.save(); ctx.translate(x + dx, 0); ctx.scale(-1, 1);
-        ctx.drawImage(img, -1, y, w, h); ctx.restore();
-      }
-      ctx.drawImage(img, x + dx, y, w, h);
+      ctx.drawImage(img, (cw - w) / 2, y, w, h);
       desenhado = j;
     }
 
@@ -102,10 +90,10 @@
         caps.forEach((c, i) => c.classList.toggle("ativo", i === n));
         indice.forEach((c, i) => c.classList.toggle("ativo", i === n));
         numero.textContent = "0" + (n + 1);
-        cine.classList.toggle("lado-dir", caps[n].classList.contains("cap--dir"));
       }
       barra.style.transform = `scaleX(${p.toFixed(4)})`;
       cine.classList.toggle("andou", p > 0.02);
+      cine.classList.toggle("rosas", p > 0.87); // as rosas cobrem a tela: reforça a sombra do texto e esconde o índice
     };
 
     const quadro = () => {

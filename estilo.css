@@ -784,12 +784,14 @@ h3 { font-weight: 600; }
   .rodape-base { flex-direction: column; }
 }
 
-/* Tour 360° do Google no lugar da foto */
-.espaco-tour iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--fundo-2); }
-.espaco-tour figcaption { left: 18px; right: auto; bottom: auto; top: 18px; padding: 12px 16px; pointer-events: none; }
-.espaco-tour strong { font-size: 18px; }
-.espaco-tour span { font-size: 13px; }
-@media (max-width: 900px) { .espaco-tour { aspect-ratio: 4 / 5; } }
+/* Mapa e endereço lado a lado (o tour 360° saiu: travava) */
+.espaco-lado { display: contents; }
+.espaco-mapa { position: relative; min-height: 380px; }
+/* Mapa carregado pequeno e ampliado: acima de ~300px de altura o Google mostra o quadro com a nota, que nao deve aparecer */
+@media (min-width: 901px) { .espaco-mapa iframe { position: absolute; inset: 0 auto auto 0; width: 62.5%; height: 62.5%; min-height: 0; transform: scale(1.6); transform-origin: 0 0; } }
+@media (max-width: 900px) { .espaco-mapa { min-height: 0; height: 300px; } }
+/* Moldura dourada dupla: linha principal e um fio fino por fora */
+.espaco-mapa, .espaco-cartao { border: 1.5px solid #c2a55a; border-radius: 18px; box-shadow: 0 0 0 7px var(--fundo), 0 0 0 8px rgb(194 165 90 / .42), 0 30px 70px rgb(0 0 0 / .45); }
 
 /* "Exitus" gigante do rodapé: traços mais firmes para ler bem (o "t" sumia e virava "l") */
 .rodape-gigante {
@@ -911,4 +913,28 @@ h3 { font-weight: 600; }
   .avaliacoes { margin-top: 0; }
   .chamada { padding-bottom: 28px; }
   .rodape-grade { padding-top: 36px; }
+}
+
+/* ══ Faixas de palavras passando (Festas · Noivas) ══════════════════════ */
+.faixa { overflow: hidden; padding-block: clamp(20px, 3vw, 44px); pointer-events: none; user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.faixa-trilho { display: flex; width: max-content; animation: faixa-passa 80s linear infinite !important; }
+.faixa--volta .faixa-trilho { animation-direction: reverse !important; }
+.faixa span { display: flex; flex-shrink: 0; align-items: center; gap: .42em; padding-right: .42em; font: 400 clamp(52px, 7.5vw, 112px)/1.15 var(--fonte-titulo); color: #4a3f27; }
+.faixa span:nth-child(even) { font-style: italic; color: transparent; -webkit-text-stroke: 1.2px #6f5e36; }
+.faixa svg { width: .26em; height: .26em; fill: #8a7443; }
+@keyframes faixa-passa { to { transform: translateX(-50%); } }
+
+/* ══ Fundo: só três desenhos de linha fina na página, saindo pela borda ══ */
+:root {
+  --i-flor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20gradientUnits%3D%27userSpaceOnUse%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%27100%27%20y2%3D%27100%27%3E%3Cstop%20stop-color%3D%27%23d8bd78%27%20stop-opacity%3D%27.34%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23c2a55a%27%20stop-opacity%3D%27.08%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%27url(%23g)%27%20stroke-width%3D%27.32%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20transform%3D%27rotate(0%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2045C37%2037%2033%2017%2044%206c3-2%204%202%206%202s3-4%206-2c11%2011%207%2031-6%2039zM50%2043V17M50%2034c-4-4-6-9-6-14M50%2034c4-4%206-9%206-14%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(72%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2045C37%2037%2033%2017%2044%206c3-2%204%202%206%202s3-4%206-2c11%2011%207%2031-6%2039zM50%2043V17M50%2034c-4-4-6-9-6-14M50%2034c4-4%206-9%206-14%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(144%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2045C37%2037%2033%2017%2044%206c3-2%204%202%206%202s3-4%206-2c11%2011%207%2031-6%2039zM50%2043V17M50%2034c-4-4-6-9-6-14M50%2034c4-4%206-9%206-14%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(216%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2045C37%2037%2033%2017%2044%206c3-2%204%202%206%202s3-4%206-2c11%2011%207%2031-6%2039zM50%2043V17M50%2034c-4-4-6-9-6-14M50%2034c4-4%206-9%206-14%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(288%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2045C37%2037%2033%2017%2044%206c3-2%204%202%206%202s3-4%206-2c11%2011%207%2031-6%2039zM50%2043V17M50%2034c-4-4-6-9-6-14M50%2034c4-4%206-9%206-14%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(36%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2043C45%2036%2045%2024%2050%2014c5%2010%205%2022%200%2029z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(108%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2043C45%2036%2045%2024%2050%2014c5%2010%205%2022%200%2029z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(180%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2043C45%2036%2045%2024%2050%2014c5%2010%205%2022%200%2029z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(252%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2043C45%2036%2045%2024%2050%2014c5%2010%205%2022%200%2029z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(324%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2043C45%2036%2045%2024%2050%2014c5%2010%205%2022%200%2029z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(18%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(54%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(90%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(126%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(162%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(198%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(234%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(270%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(306%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27rotate(342%2050%2050)%27%3E%3Cpath%20d%3D%27M50%2046V38%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2737%27%20r%3D%27.8%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%273.500%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --i-aneis: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20gradientUnits%3D%27userSpaceOnUse%27%20x1%3D%27100%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%27100%27%3E%3Cstop%20stop-color%3D%27%23d8bd78%27%20stop-opacity%3D%27.34%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23c2a55a%27%20stop-opacity%3D%27.08%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%27url(%23g)%27%20stroke-width%3D%27.32%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2762%27%20r%3D%2726%27%2F%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2762%27%20r%3D%2723.500%27%2F%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2762%27%20r%3D%2726%27%2F%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2762%27%20r%3D%2723.500%27%2F%3E%3Cpath%20d%3D%27M55%2020h18l6%207-15%2012-15-12zM49%2027h30M58%2027l6%2012%206-12M55%2020l3%207%206-7%206%207%203-7M58%2037l6%202%206-2%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+#por-dentro { background: var(--i-flor) right -150px bottom 4% / 400px no-repeat; }
+.faq { background: var(--i-aneis) left -130px top 62% / 400px no-repeat; }
+#contato { background: var(--i-flor) right -150px top 45% / 440px no-repeat; }
+@media (max-width: 860px) {
+  #por-dentro { background: none; }
+  .faq { background: var(--i-aneis) right -70px top -10px / 210px no-repeat; }
+  #contato { background: var(--i-flor) right -90px top -20px / 230px no-repeat; }
 }

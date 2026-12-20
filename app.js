@@ -10,8 +10,8 @@
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d");
     const total = S.frames.total;
-    // Numero do quadro no video da noiva, que comeca no 135: guia o deslize da cena no fim (ver fonte/vestido/abertura-giro.sh)
-    const noVideo = (i) => (i < 135 ? 0 : i < 187 ? i - 37 : 151 + (i - 187) * 2);
+    // Numero do quadro no video da noiva, que comeca no 88: guia o deslize da cena no fim (ver fonte/vestido/abertura-giro.sh)
+    const noVideo = (i) => (i < 88 ? 0 : i < 110 ? i + 10 : i < 125 ? 120 + (i - 110) * 2 : 151 + (i - 125) * 2);
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
@@ -20,7 +20,7 @@
     const numero = cine.querySelector(".cap-num");
     const barra = cine.querySelector(".cap-barra i");
     // Quando cada capítulo começa no filme (0 a 1): vestido, costura, véu, noiva
-    const inicios = [0, 23, 46, 121].map((i) => i / (total - 1));
+    const inicios = [0, 23, 46, 96].map((i) => i / (total - 1));
     let capAtual = 0;
     let alvo = 0, atual = 0, desenhado = -1;
 

@@ -827,11 +827,11 @@ h3 { font-weight: 600; }
 }
 
 /* ══ Abertura em capítulos: a linha vira vestido ═══════════════════════ */
-.cine { height: 630vh; background: var(--fundo); }
+.cine { height: 475vh; background: var(--fundo); }
 .cap-sombra { position: absolute; inset: 0; pointer-events: none; }
 .cap-sombra::before, .cap-sombra::after { content: ""; position: absolute; inset: 0; transition: opacity .8s var(--ease); }
 .cap-sombra::before { background: linear-gradient(to right, rgb(21 17 12 / .82), rgb(21 17 12 / .5) 26%, transparent 46%); }
-.cap-sombra::after { background: linear-gradient(to left, rgb(21 17 12 / .88), rgb(21 17 12 / .6) 32%, transparent 50%); opacity: 0; }
+.cap-sombra::after { background: linear-gradient(to left, rgb(21 17 12 / .92), rgb(21 17 12 / .78) 36%, transparent 56%); opacity: 0; }
 .lado-dir .cap-sombra::before { opacity: 0; }
 .lado-dir .cap-sombra::after { opacity: 1; }
 .cap {
@@ -885,7 +885,7 @@ h3 { font-weight: 600; }
 .cap-barra i { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: var(--acento); }
 
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .cine { height: 530vh; }
+  .cine { height: 405vh; }
   .cap-sombra::before, .cap-sombra::after { display: none; }
   .cap-sombra { background: linear-gradient(to bottom, transparent 40%, rgb(21 17 12 / .8) 58%, var(--fundo) 70%); }
   .cap, .cap--dir { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 88px; transform: translateY(22px); }

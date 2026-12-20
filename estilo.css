@@ -935,3 +935,12 @@ h3 { font-weight: 600; }
   .faq { background: var(--i-aneis) right -70px top -10px / 210px no-repeat; }
   #contato { background: var(--i-flor) right -90px top -20px / 230px no-repeat; }
 }
+
+/* ── Botão do WhatsApp: verde-escuro com borda dourada, ondas suaves e um balanço a cada 5 s ──
+   O !important mantém a animação (pequena e lenta) também com "reduzir movimento" ligado no aparelho. */
+.whats { background: linear-gradient(145deg, #1f7a4d, #125c39 55%, #0c4429); color: #fff8ea; border: 2px solid #dfc47c; box-shadow: 0 8px 24px rgb(0 0 0 / .45); }
+.whats::before, .whats::after { content: ""; position: absolute; z-index: -1; inset: -2px; border-radius: 50%; border: 2px solid #dfc47c; pointer-events: none; animation: whats-onda 3s ease-out infinite !important; }
+.whats::after { animation-delay: 1.5s !important; }
+.whats svg { transform-origin: 50% 55%; animation: whats-balanco 5s ease-in-out infinite !important; }
+@keyframes whats-onda { from { transform: scale(1); opacity: .75; } 80%, to { transform: scale(1.65); opacity: 0; } }
+@keyframes whats-balanco { 0%, 76%, 100% { transform: none; } 80% { transform: rotate(-14deg) scale(1.1); } 85% { transform: rotate(12deg) scale(1.1); } 90% { transform: rotate(-8deg) scale(1.06); } 95% { transform: rotate(5deg); } }

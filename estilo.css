@@ -971,3 +971,4 @@ h3 { font-weight: 600; }
 .som.icone .som-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @keyframes som-balanca { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 .rodape-credito { flex-basis: 100%; order: 3; font-size: 12px; }
+.rodape-credito a { text-decoration: underline; text-underline-offset: 2px; }

@@ -159,6 +159,16 @@
     mq.addEventListener("touchstart", () => mq.classList.add("parado"), { passive: true });
     mq.addEventListener("touchend", () => setTimeout(() => mq.classList.remove("parado"), 2500), { passive: true });
   }
+  // Pétalas atrás do provador: só carregam e tocam quando a seção está perto da tela
+  const petalas = document.querySelector(".petalas");
+  if (petalas && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!petalas.src) petalas.src = celular ? petalas.dataset.srcCel : petalas.dataset.src;
+        const p = petalas.play(); if (p && p.catch) p.catch(() => {});
+      } else if (petalas.src) petalas.pause();
+    }, { rootMargin: "300px 0px" }).observe(petalas);
+  }
   const avVideo = document.querySelector(".aval-video");
   if (avVideo && celular && avVideo.dataset.posterCel) avVideo.poster = avVideo.dataset.posterCel;
   if (avVideo && "IntersectionObserver" in window) {

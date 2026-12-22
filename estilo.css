@@ -953,3 +953,21 @@ h3 { font-weight: 600; }
 .whats svg { transform-origin: 50% 55%; animation: whats-balanco 5s ease-in-out infinite !important; }
 @keyframes whats-onda { from { transform: scale(1); opacity: .75; } 80%, to { transform: scale(1.65); opacity: 0; } }
 @keyframes whats-balanco { 0%, 76%, 100% { transform: none; } 80% { transform: rotate(-14deg) scale(1.1); } 85% { transform: rotate(12deg) scale(1.1); } 90% { transform: rotate(-8deg) scale(1.06); } 95% { transform: rotate(5deg); } }
+
+/* ── Música (marcha nupcial): botão dourado que surge no fim da abertura; depois vira só o ícone ── */
+.som {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 76px); z-index: 60;
+  display: flex; align-items: center; gap: 10px; padding: 11px 18px 11px 14px; border-radius: 999px; cursor: pointer;
+  font: 600 14px/1.2 var(--fonte-texto); color: #fff8ea; background: rgb(21 17 12 / .82);
+  border: 1px solid rgb(194 165 90 / .7); box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s .6s, background .3s, padding .4s;
+}
+.som.pronto { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.som:hover { background: var(--acento); color: var(--acento-texto); }
+.som svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.som[aria-pressed="true"] svg { animation: som-balanca 1.6s ease-in-out infinite; }
+.som.icone { padding: 12px; }
+.som.icone .som-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes som-balanca { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.rodape-credito { flex-basis: 100%; order: 3; font-size: 12px; }

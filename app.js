@@ -103,6 +103,7 @@
     const dentro = document.querySelector("#por-dentro");
     const limitar = (x) => Math.min(1, Math.max(0, x));
     const sombras = [...cine.querySelectorAll(".cap-sombra, .cine-vinheta")];
+    const som = document.querySelector(".som");
     let petOp = -1;
     const fimDaAbertura = (pr) => {
       // 1) as flores escurecem um pouco e as pétalas começam a cair POR CIMA delas (vêm do buquê);
@@ -115,6 +116,7 @@
       canvas.style.filter = d ? `blur(${(14 * suave).toFixed(1)}px) brightness(${(1 - 0.3 * d - 0.3 * suave).toFixed(3)})` : "";
       // as sombras da cena terminam na borda da abertura: somem junto para não marcar uma linha
       sombras.forEach((el) => (el.style.opacity = (1 - suave).toFixed(3)));
+      if (som && pr > 0.9) som.classList.add("pronto");
       if (!petalas) return;
       // na frente da abertura enquanto ela está na tela; depois, atrás do provador
       petalas.classList.toggle("frente", pr < 0.999);
@@ -195,6 +197,41 @@
     mq.addEventListener("touchstart", () => mq.classList.add("parado"), { passive: true });
     mq.addEventListener("touchend", () => setTimeout(() => mq.classList.remove("parado"), 2500), { passive: true });
   }
+  /* ── Marcha nupcial: só toca se a pessoa pedir; entra e sai devagar ───── */
+  const som = document.querySelector(".som");
+  if (som) {
+    let audio = null, rampa = 0;
+    const texto = som.querySelector(".som-texto");
+    const volumeAte = (alvo, ms, fim) => {
+      cancelAnimationFrame(rampa);
+      const v0 = audio.volume, t0 = performance.now();
+      const passo = (t) => {
+        const k = Math.min(1, (t - t0) / ms);
+        audio.volume = v0 + (alvo - v0) * k;
+        if (k < 1) rampa = requestAnimationFrame(passo); else if (fim) fim();
+      };
+      rampa = requestAnimationFrame(passo);
+    };
+    som.addEventListener("click", () => {
+      const tocando = som.getAttribute("aria-pressed") === "true";
+      if (!tocando) {
+        if (!audio) { audio = new Audio(som.dataset.src); audio.loop = true; audio.volume = 0; }
+        const p = audio.play(); if (p && p.catch) p.catch(() => {});
+        volumeAte(0.55, 2500);
+        som.setAttribute("aria-pressed", "true");
+        texto.textContent = "Desligar a música";
+        som.classList.add("icone");
+      } else {
+        volumeAte(0, 900, () => audio.pause());
+        som.setAttribute("aria-pressed", "false");
+        texto.textContent = "Ligar a música";
+      }
+    });
+    // se a pessoa pular a abertura (link, recarregar no meio da página), o botão aparece mesmo assim
+    if (!document.querySelector(".cine")) som.classList.add("pronto");
+    else addEventListener("scroll", () => { if (scrollY > document.querySelector(".cine").offsetHeight) som.classList.add("pronto"); }, { passive: true });
+  }
+
   const avVideo = document.querySelector(".aval-video");
   if (avVideo && celular && avVideo.dataset.posterCel) avVideo.poster = avVideo.dataset.posterCel;
   if (avVideo && "IntersectionObserver" in window) {

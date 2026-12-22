@@ -105,16 +105,20 @@
     const sombras = [...cine.querySelectorAll(".cap-sombra, .cine-vinheta")];
     let petOp = -1;
     const fimDaAbertura = (pr) => {
-      // A câmera "atravessa" o buquê: aproxima, desfoca e escurece, enquanto as pétalas surgem
-      const k = limitar((pr - 0.88) / 0.12);
+      // 1) as flores escurecem um pouco e as pétalas começam a cair POR CIMA delas (vêm do buquê);
+      // 2) a câmera "atravessa" o buquê: aproxima, desfoca e apaga, e sobram só as pétalas no escuro
+      const d = limitar((pr - 0.8) / 0.1);
+      const k = limitar((pr - 0.86) / 0.14);
       const suave = k * k * (3 - 2 * k);
       canvas.style.opacity = (1 - suave).toFixed(3);
-      canvas.style.transform = k ? `scale(${(1 + 0.45 * suave).toFixed(3)})` : "";
-      canvas.style.filter = k ? `blur(${(14 * suave).toFixed(1)}px) brightness(${(1 - 0.5 * suave).toFixed(3)})` : "";
+      canvas.style.transform = k ? `scale(${(1 + 0.4 * suave).toFixed(3)})` : "";
+      canvas.style.filter = d ? `blur(${(14 * suave).toFixed(1)}px) brightness(${(1 - 0.3 * d - 0.3 * suave).toFixed(3)})` : "";
       // as sombras da cena terminam na borda da abertura: somem junto para não marcar uma linha
       sombras.forEach((el) => (el.style.opacity = (1 - suave).toFixed(3)));
       if (!petalas) return;
-      const entra = limitar((pr - 0.9) / 0.07);
+      // na frente da abertura enquanto ela está na tela; depois, atrás do provador
+      petalas.classList.toggle("frente", pr < 0.999);
+      const entra = limitar((pr - 0.8) / 0.08);
       const r = dentro ? dentro.getBoundingClientRect() : { bottom: innerHeight * 2 };
       const sai = limitar((r.bottom - innerHeight * 0.25) / (innerHeight * 0.5));
       const op = Math.round(Math.min(entra, sai) * 100) / 100;

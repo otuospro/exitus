@@ -919,6 +919,7 @@ h3 { font-weight: 600; }
 .faixa--volta .faixa-trilho { animation-direction: reverse !important; }
 .faixa span { display: flex; flex-shrink: 0; align-items: center; gap: .42em; padding-right: .42em; font: 400 clamp(52px, 7.5vw, 112px)/1.15 var(--fonte-titulo); color: #4a3f27; }
 .faixa span:nth-child(even) { font-style: italic; color: transparent; -webkit-text-stroke: 1.2px #6f5e36; }
+.faixa span::before { content: attr(data-t); }
 .faixa svg { width: .26em; height: .26em; fill: #8a7443; }
 @keyframes faixa-passa { to { transform: translateX(-50%); } }
 

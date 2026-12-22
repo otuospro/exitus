@@ -11,7 +11,8 @@
     const ctx = canvas.getContext("2d");
     const total = S.frames.total;
     const padrao = celular ? S.frames.mobile : S.frames.desktop;
-    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
+    // Quadros em AVIF (mais leves); se o navegador não abrir AVIF, cada quadro cai para WebP
+    const src = (i, ext = "avif") => padrao.replace("{n}", String(i + 1).padStart(4, "0")).replace("{ext}", ext);
     const quadros = new Array(total);
     const caps = [...cine.querySelectorAll(".cap")];
     const indice = [...cine.querySelectorAll(".cap-indice span")];
@@ -26,6 +27,7 @@
       if (quadros[i]) return quadros[i];
       const img = new Image();
       img.decoding = "async";
+      img.onerror = () => { if (!img.src.includes(".webp")) img.src = src(i, "webp"); };
       img.src = src(i);
       img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
       return (quadros[i] = img);

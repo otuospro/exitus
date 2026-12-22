@@ -95,7 +95,7 @@
       }
       barra.style.transform = `scaleX(${p.toFixed(4)})`;
       cine.classList.toggle("andou", p > 0.02);
-      cine.classList.toggle("rosas", p > 0.61); // as rosas cobrem a tela: reforça a sombra do texto e esconde o índice
+      cine.classList.toggle("rosas", p > 0.87); // as rosas cobrem a tela: reforça a sombra do texto e esconde o índice
     };
 
     // Fim da abertura: o buquê se desfaz no escuro e as pétalas (mesmo vídeo) seguem caindo atrás do provador
@@ -105,13 +105,16 @@
     const sombras = [...cine.querySelectorAll(".cap-sombra, .cine-vinheta")];
     let petOp = -1;
     const fimDaAbertura = (pr) => {
-      // O vídeo da abertura já termina com as pétalas no preto (transição do Flow): no fim, troca o
-      // quadro parado pela camada de pétalas em movimento, que segue caindo atrás do provador
-      const k = limitar((pr - 0.84) / 0.06);
-      sombras.forEach((el) => (el.style.opacity = (1 - k).toFixed(3)));
-      canvas.style.opacity = limitar((1 - pr) / 0.03).toFixed(3);
+      // A câmera "atravessa" o buquê: aproxima, desfoca e escurece, enquanto as pétalas surgem
+      const k = limitar((pr - 0.88) / 0.12);
+      const suave = k * k * (3 - 2 * k);
+      canvas.style.opacity = (1 - suave).toFixed(3);
+      canvas.style.transform = k ? `scale(${(1 + 0.45 * suave).toFixed(3)})` : "";
+      canvas.style.filter = k ? `blur(${(14 * suave).toFixed(1)}px) brightness(${(1 - 0.5 * suave).toFixed(3)})` : "";
+      // as sombras da cena terminam na borda da abertura: somem junto para não marcar uma linha
+      sombras.forEach((el) => (el.style.opacity = (1 - suave).toFixed(3)));
       if (!petalas) return;
-      const entra = limitar((pr - 0.965) / 0.03);
+      const entra = limitar((pr - 0.9) / 0.07);
       const r = dentro ? dentro.getBoundingClientRect() : { bottom: innerHeight * 2 };
       const sai = limitar((r.bottom - innerHeight * 0.25) / (innerHeight * 0.5));
       const op = Math.round(Math.min(entra, sai) * 100) / 100;
@@ -120,7 +123,7 @@
       petalas.style.opacity = op;
       if (op > 0) {
         if (!petalas.src) petalas.src = celular ? petalas.dataset.srcCel : petalas.dataset.src;
-        if (petalas.paused) { if (!petalas.dataset.iniciou) { petalas.currentTime = 0; petalas.dataset.iniciou = "1"; } const pp = petalas.play(); if (pp && pp.catch) pp.catch(() => {}); }
+        if (petalas.paused) { const pp = petalas.play(); if (pp && pp.catch) pp.catch(() => {}); }
       } else if (!petalas.paused) petalas.pause();
     };
     // Carrega o vídeo das pétalas um pouco antes de precisar

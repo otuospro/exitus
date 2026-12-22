@@ -98,12 +98,36 @@
       cine.classList.toggle("rosas", p > 0.87); // as rosas cobrem a tela: reforça a sombra do texto e esconde o índice
     };
 
+    // Fim da abertura: o buquê se desfaz no escuro e as pétalas (mesmo vídeo) seguem caindo atrás do provador
+    const petalas = document.querySelector(".petalas");
+    const dentro = document.querySelector("#por-dentro");
+    const limitar = (x) => Math.min(1, Math.max(0, x));
+    let petOp = -1;
+    const fimDaAbertura = (pr) => {
+      canvas.style.opacity = limitar((1 - pr) / 0.06).toFixed(3);
+      if (!petalas) return;
+      const entra = limitar((pr - 0.9) / 0.08);
+      const r = dentro ? dentro.getBoundingClientRect() : { bottom: innerHeight * 2 };
+      const sai = limitar((r.bottom - innerHeight * 0.25) / (innerHeight * 0.5));
+      const op = Math.round(Math.min(entra, sai) * 100) / 100;
+      if (op === petOp) return;
+      petOp = op;
+      petalas.style.opacity = op;
+      if (op > 0) {
+        if (!petalas.src) petalas.src = celular ? petalas.dataset.srcCel : petalas.dataset.src;
+        if (petalas.paused) { const pp = petalas.play(); if (pp && pp.catch) pp.catch(() => {}); }
+      } else if (!petalas.paused) petalas.pause();
+    };
+    // Carrega o vídeo das pétalas um pouco antes de precisar
+    if (petalas) addEventListener("scroll", () => { if (!petalas.src && progresso() > 0.6) { petalas.src = celular ? petalas.dataset.srcCel : petalas.dataset.src; petalas.load(); } }, { passive: true });
+
     const quadro = () => {
       alvo = progresso() * (total - 1);
       atual += (alvo - atual) * (reduzir ? 1 : 0.18); // suaviza: sensação de filme, não de slide
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
       atualizarCapitulos(atual / (total - 1));
+      fimDaAbertura(progresso());
       requestAnimationFrame(quadro);
     };
 
@@ -158,16 +182,6 @@
     const mq = trilho.parentElement;
     mq.addEventListener("touchstart", () => mq.classList.add("parado"), { passive: true });
     mq.addEventListener("touchend", () => setTimeout(() => mq.classList.remove("parado"), 2500), { passive: true });
-  }
-  // Pétalas atrás do provador: só carregam e tocam quando a seção está perto da tela
-  const petalas = document.querySelector(".petalas");
-  if (petalas && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        if (!petalas.src) petalas.src = celular ? petalas.dataset.srcCel : petalas.dataset.src;
-        const p = petalas.play(); if (p && p.catch) p.catch(() => {});
-      } else if (petalas.src) petalas.pause();
-    }, { rootMargin: "300px 0px" }).observe(petalas);
   }
   const avVideo = document.querySelector(".aval-video");
   if (avVideo && celular && avVideo.dataset.posterCel) avVideo.poster = avVideo.dataset.posterCel;

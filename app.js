@@ -18,7 +18,7 @@
     const numero = cine.querySelector(".cap-num");
     const barra = cine.querySelector(".cap-barra i");
     // Quando cada capítulo começa no filme (0 a 1): portas, jardim, buquê
-    const inicios = [0, 34, 66].map((i) => i / (total - 1));
+    const inicios = [0, 34, 65].map((i) => i / (total - 1));
     let capAtual = 0;
     let alvo = 0, atual = 0, desenhado = -1;
 
